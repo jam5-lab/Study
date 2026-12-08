@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>StudyQuest | رحلتك الدراسية</title>
+<title>StudyQuest | رحلتك الدراسية</title><link rel="manifest" href="./manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b1220;--panel:#121d2e;--panel2:#19263a;--text:#edf3fb;--muted:#9aabc0;--line:#28374d;--accent:#83dbc2;--accent2:#a8b9ff;--shadow:0 14px 40px #0003}
@@ -40,7 +40,7 @@ button,input{font:inherit}button{cursor:pointer}.shell{display:grid;grid-templat
 </div>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script><script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script>
-const SOURCE='https://raw.githubusercontent.com/jam5-lab/Study/main/Complete%206in1%20Study%20Guide.md';
+const SOURCE='./study-guide.md';
 const labels={all:'كل المواد',oop:'البرمجة الشيئية (Java)',ds:'هياكل البيانات (C++)',os:'نظم التشغيل (Linux)',mp:'المعالجات الدقيقة ولغة التجميع (8086)',la:'الجبر الخطي',ps:'الإحصاء والاحتمالات'};
 const keys=['oop','ds','os','mp','la','ps'];let raw='',sections=[],active='all',completed=new Set(JSON.parse(localStorage.getItem('sq_done')||'[]'));
 const el=id=>document.getElementById(id);
@@ -52,6 +52,6 @@ document.querySelectorAll('.subject').forEach(b=>b.addEventListener('click',()=>
 el('showAll').onclick=()=>{active='all';document.querySelectorAll('[data-key]').forEach(x=>x.classList.toggle('active',x.dataset.key==='all'));render();};
 el('search').addEventListener('input',render);el('clearSearch').onclick=()=>{el('search').value='';render();};
 el('themeBtn').onclick=()=>{document.body.classList.toggle('light');const light=document.body.classList.contains('light');document.documentElement.style.setProperty('--bg',light?'#f1f5f9':'#0b1220');document.documentElement.style.setProperty('--panel',light?'#fff':'#121d2e');document.documentElement.style.setProperty('--panel2',light?'#e8eef5':'#19263a');document.documentElement.style.setProperty('--text',light?'#172334':'#edf3fb');document.documentElement.style.setProperty('--muted',light?'#586b80':'#9aabc0');document.documentElement.style.setProperty('--line',light?'#d5dfeb':'#28374d');};
-fetch(SOURCE).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text();}).then(md=>{raw=md;sections=splitSections(md).map(s=>({...s,key:classify(s.title)}));render();}).catch(err=>{el('content').innerHTML='<div class="loading">تعذّر تحميل الملف الدراسي من GitHub.<br>تحققي من اتصال الإنترنت أو افتحي المستودع للتأكد من أن الملف عام.<br><small>'+err.message+'</small></div>';});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}\nfetch(SOURCE).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text();}).then(md=>{raw=md;sections=splitSections(md).map(s=>({...s,key:classify(s.title)}));render();}).catch(err=>{el('content').innerHTML='<div class="loading">تعذّر تحميل الملف الدراسي من GitHub.<br>تحققي من اتصال الإنترنت أو افتحي المستودع للتأكد من أن الملف عام.<br><small>'+err.message+'</small></div>';});
 </script>
 </body></html>
