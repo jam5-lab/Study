@@ -40,6 +40,26 @@ button,input{font:inherit}button{cursor:pointer}.shell{display:grid;grid-templat
 </div>
 
 <script>
+(function(){
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function inline(s){let x=esc(s);x=x.replace(/`([^`]+)`/g,"<code>$1</code>").replace(/**(.+?)**/g,"<strong>$1</strong>").replace(/*(.+?)*/g,"<em>$1</em>").replace(/[(.+?)]((https?:\/\/[^\s)]+))/g,'<a href="$2" rel="noopener">$1</a>');return x;}
+function parse(md){const a=String(md).replace(/\r/g,"").split("\n");let o=[],p=[],lst="",code=false,cb=[];
+const flush=()=>{if(p.length){o.push("<p>"+inline(p.join(" "))+"</p>");p=[];}};
+const close=()=>{if(lst){o.push("</"+lst+">");lst="";}};
+for(let i=0;i<a.length;i++){let s=a[i];
+if(/^\s*```/.test(s)){flush();close();if(code){o.push("<pre><code>"+esc(cb.join("\n"))+"</code></pre>");cb=[];code=false;}else code=true;continue;}
+if(code){cb.push(s);continue;}if(!s.trim()){flush();close();continue;}
+let h=s.match(/^(#{1,6})\s+(.*)$/);if(h){flush();close();let n=h[1].length;o.push("<h"+n+">"+inline(h[2])+"</h"+n+">");continue;}
+if(/^\s*---+\s*$/.test(s)){flush();close();o.push("<hr>");continue;}
+if(/^\s*>/.test(s)){flush();close();o.push("<blockquote>"+inline(s.replace(/^\s*>\s?/,""))+"</blockquote>");continue;}
+let u=s.match(/^\s*[-*+]\s+(.*)$/),n=s.match(/^\s*\d+\.\s+(.*)$/);if(u||n){flush();let t=u?"ul":"ol";if(lst!==t){close();o.push("<"+t+">");lst=t;}o.push("<li>"+inline((u||n)[1])+"</li>");continue;}
+if(/^\|.*\|$/.test(s)){flush();close();o.push("<p>"+inline(s)+"</p>");continue;}
+close();p.push(s.trim());
+}flush();close();if(code)o.push("<pre><code>"+esc(cb.join("\n"))+"</code></pre>");return o.join("\n");}
+window.marked={parse};window.DOMPurify={sanitize:s=>s};
+})();
+</script>
+<script>
 const SOURCE='./study-guide.md';
 const labels={all:'كل المواد',oop:'البرمجة الشيئية (Java)',ds:'هياكل البيانات (C++)',os:'نظم التشغيل (Linux)',mp:'المعالجات الدقيقة ولغة التجميع (8086)',la:'الجبر الخطي',ps:'الإحصاء والاحتمالات'};
 const keys=['oop','ds','os','mp','la','ps'];let raw='',sections=[],active='all',completed=new Set(JSON.parse(localStorage.getItem('sq_done')||'[]'));
