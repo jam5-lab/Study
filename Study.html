@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b6e6e">
+<meta name="description" content="StudyQuest — منصة مذاكرة تفاعلية للمواد الجامعية مع اختبارات قصيرة وحفظ التقدم.">
+<link rel="manifest" href="./manifest.webmanifest">
 <title>مذاكرة الاختبارات النهائية</title>
 <style>
 :root{--bg:#eef3f6;--card:#fff;--ink:#14232e;--mut:#5b6b77;--acc:#0b6e6e;--acc2:#e8f4f3;--ok:#1b7f3b;--okb:#e3f5e8;--bad:#b3261e;--badb:#fbe9e7;--line:#d5dee4}
@@ -156,6 +159,14 @@ if(m!==c)b.parentNode.querySelectorAll(".opt")[c].classList.add("ok");
 if(Object.keys(ans).length===t.q.length){const sc=t.q.filter((q,x)=>ans[x]===q[2]).length;document.getElementById("res").textContent="النتيجة: "+sc+" من "+t.q.length}});
 document.getElementById("dn").onclick=()=>{P[s.id+j]=!P[s.id+j];save();subj(i)}}
 home();setInterval(()=>{if(document.querySelector(".cd"))home()},60000);
+</script>
+<script>
+// Register the local service worker so the study page can be reopened offline.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
