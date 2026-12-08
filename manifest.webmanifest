@@ -1,12 +1,12 @@
 {
-  "name": "StudyQuest - رحلتك الدراسية",
+  "name": "StudyQuest — مساحة المذاكرة",
   "short_name": "StudyQuest",
-  "description": "موقع مذاكرة تفاعلي يعمل دون اتصال بعد أول تحميل",
+  "description": "ملخصات واختبارات تفاعلية للمواد الجامعية",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#101827"
+  "background_color": "#fbf9ff",
+  "theme_color": "#17152e"
 }
