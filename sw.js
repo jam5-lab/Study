@@ -1,4 +1,4 @@
-const CACHE_NAME = "studyquest-offline-v13";
+const CACHE_NAME = "studyquest-offline-v14";
 const LOCAL_FILES = ["./", "./index.html", "./manifest.webmanifest"];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
