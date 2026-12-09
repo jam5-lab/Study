@@ -133,33 +133,54 @@ const dataStructures = S.find(course => course.id === "ds");
 if (dataStructures) dataStructures.T.splice(0, 2);
 const VIDEO_LINKS = {
   la: {
-    9: { title: "21–Vector Spaces | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=cCIMWrB77qU" },
-    10: { title: "20–Linear Combinations | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=JECqAXf-zJc" },
-    12: { title: "28–Eigenvalues and Eigenvectors | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=Y5ADqqTc-rc" },
-    13: { title: "29–Diagonalization Part 1 | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=y3YMRcDc0QE" }
+    0: { title: "01 – Coefficient and Augmented Matrices | Ahmed Hagag", url: "https://www.youtube.com/watch?v=spiGq99jQ7c" },
+    1: { title: "02 – Reduced Row-Echelon Form and Gaussian Elimination | Ahmed Hagag", url: "https://www.youtube.com/watch?v=DKjRfgfQbGY" },
+    2: { title: "08 – Operations with Matrices | Ahmed Hagag", url: "https://www.youtube.com/watch?v=VhGEjEduOE4" },
+    3: { title: "08 – Properties of Matrix Operations | Ahmed Hagag", url: "https://www.youtube.com/watch?v=VhGEjEduOE4&t=757s" },
+    4: { title: "11 – Inverse of a Matrix | Ahmed Hagag", url: "https://www.youtube.com/watch?v=bBILX_s0Bio" },
+    5: { title: "15 – Determinants | Ahmed Hagag", url: "https://www.youtube.com/watch?v=mNFevMZcb5g" },
+    6: { title: "16 – Properties of Determinants | Ahmed Hagag", url: "https://www.youtube.com/watch?v=o3hvR_8nIkk" },
+    7: { title: "16 – Properties of Determinants | Ahmed Hagag", url: "https://www.youtube.com/watch?v=o3hvR_8nIkk" },
+    8: { title: "14 – Adjoint Matrix | Ahmed Hagag", url: "https://www.youtube.com/watch?v=K5PLVD219PA", extra: [{ title: "18 – Cramer's Rule | Ahmed Hagag", url: "https://www.youtube.com/watch?v=YRhe2YYjJNQ" }] },
+    9: { title: "19 – Intro to Vector Spaces (Rⁿ) | Ahmed Hagag", url: "https://www.youtube.com/watch?v=dOZ_cyk0i1g" },
+    10: { title: "20 – Linear Combinations | Ahmed Hagag", url: "https://www.youtube.com/watch?v=JECqAXf-zJc", extra: [{ title: "24 – Linear Independence | Ahmed Hagag", url: "https://www.youtube.com/watch?v=NWf6bN9MQ6g" }] },
+    11: { title: "مدخل Ahmed Hagag إلى Inner Product Spaces (عند 12:13)", url: "https://www.youtube.com/watch?v=1RnKXrJwseo&t=733s" },
+    12: { title: "28 – Eigenvalues and Eigenvectors | Ahmed Hagag", url: "https://www.youtube.com/watch?v=Y5ADqqTc-rc" },
+    13: { title: "29 – Diagonalization Part 1 | Ahmed Hagag", url: "https://www.youtube.com/watch?v=y3YMRcDc0QE" }
   },
   pr: {
-    0: { title: "Mean and Variance | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=8X8D20NdSK4&t=84s" },
-    4: { title: "Continuous Random Variables and Joint Distributions | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=crwvc-eW8t8" },
-    5: { title: "Mean and Variance | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=8X8D20NdSK4&t=84s" }
+    0: { title: "06 – Mean and Variance | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=8X8D20NdSK4" },
+    1: { title: "02 – Counting and Probability | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=NrdCDmSAn7c" },
+    2: { title: "03 – Probability Rules and Conditional Probability | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=raeVQxzY7iE" },
+    3: { title: "04 – Total Probability and Bayes' Rule | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=zWDzNUTfk9s" },
+    4: { title: "04 – Bayes' Rule and Random Variables | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=zWDzNUTfk9s", extra: [{ title: "12 – Discrete Probability Distributions | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=_PmGo-CS13c" }] },
+    5: { title: "06 – Mean and Variance | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=8X8D20NdSK4" },
+    6: { title: "12 – Discrete Uniform and Binomial Distributions | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=_PmGo-CS13c" },
+    7: { title: "12 – Poisson Distribution | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=_PmGo-CS13c", extra: [{ title: "Exponential Distribution | Statistics for University Graduates", url: "https://www.youtube.com/watch?v=X3ziNjgSUKQ" }] },
+    8: { title: "12 – Normal Distribution | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=8f2_lLojW2Q" },
+    9: { title: "13 – Sampling Distributions | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=zYMuTX5pEw8", extra: [{ title: "15 – t-Distribution | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=LpRD7BFq8vE" }] },
+    10: { title: "17 – Estimating the Mean and Confidence | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=Q0DHLieCoV4" },
+    11: { title: "21 – Hypothesis Testing | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=mJt_q1VVFaY" }
   },
   os: {
+    0: { title: "Linux Command Line – Introduction", url: "https://www.youtube.com/watch?v=YbixL2pA1cI" },
     1: { title: "Linux Command Line Tutorial – Part 1", url: "https://www.youtube.com/watch?v=YbixL2pA1cI" },
-    2: { title: "Linux Command Line Tutorial – Part 1", url: "https://www.youtube.com/watch?v=YbixL2pA1cI" },
-    3: { title: "Linux Command Line Tutorial – Part 1", url: "https://www.youtube.com/watch?v=YbixL2pA1cI" },
-    4: { title: "Linux permissions – chmod and chown", url: "https://www.youtube.com/watch?v=kt5gxmnt1Eg&t=1740s" },
-    5: { title: "Linux redirection and pipes", url: "https://www.youtube.com/watch?v=kt5gxmnt1Eg&t=6985s" },
-    6: { title: "Bash variables and configuration", url: "https://www.youtube.com/watch?v=kt5gxmnt1Eg&t=8132s" },
-    7: { title: "grep and find commands", url: "https://www.youtube.com/watch?v=kt5gxmnt1Eg&t=2806s" },
-    8: { title: "Linux process management", url: "https://www.youtube.com/watch?v=kt5gxmnt1Eg&t=5400s" }
+    2: { title: "Linux Filesystem and File Management", url: "https://www.youtube.com/watch?v=YbixL2pA1cI" },
+    3: { title: "Linux Archiving and Compression", url: "https://www.youtube.com/watch?v=YbixL2pA1cI" },
+    4: { title: "Linux Permissions – chmod and chown", url: "https://www.youtube.com/watch?v=kt5gxmnt1Eg&t=1740s" },
+    5: { title: "Linux Redirection and Pipes", url: "https://www.youtube.com/watch?v=kt5gxmnt1Eg&t=6985s" },
+    6: { title: "Bash Variables and Expansions", url: "https://www.youtube.com/watch?v=kt5gxmnt1Eg&t=8132s" },
+    7: { title: "grep and find Commands", url: "https://www.youtube.com/watch?v=kt5gxmnt1Eg&t=2806s" },
+    8: { title: "Linux Process Management", url: "https://www.youtube.com/watch?v=kt5gxmnt1Eg&t=5400s" }
   },
   oop: {
-    1: { title: "Java OOP – Classes and Constructors", url: "https://www.youtube.com/watch?v=slBwU3WapKU&t=513s" },
-    2: { title: "Java OOP – Constructors", url: "https://www.youtube.com/watch?v=slBwU3WapKU&t=513s" },
-    3: { title: "Java primitive types and wrapper classes", url: "https://www.youtube.com/watch?v=slBwU3WapKU&t=6723s" },
+    0: { title: "Java OOP – Introduction, Classes and Objects", url: "https://www.youtube.com/watch?v=IiaN3Zd1MvE" },
+    1: { title: "Java Classes and Objects", url: "https://www.youtube.com/watch?v=IiaN3Zd1MvE&t=1849s" },
+    2: { title: "Java Constructors", url: "https://www.youtube.com/watch?v=IiaN3Zd1MvE&t=4454s" },
+    3: { title: "Java Primitive Types and Wrapper Classes", url: "https://www.youtube.com/watch?v=slBwU3WapKU&t=6723s" },
     4: { title: "this, Access Modifiers and Composition", url: "https://www.youtube.com/watch?v=slBwU3WapKU&t=1227s" },
     5: { title: "static, final and Garbage Collection", url: "https://www.youtube.com/watch?v=slBwU3WapKU&t=5626s" },
-    6: { title: "Java Packages", url: "https://www.youtube.com/watch?v=slBwU3WapKU" },
+    6: { title: "Java Packages and import", url: "https://www.youtube.com/watch?v=slBwU3WapKU" },
     7: { title: "Java Exception Handling", url: "https://www.youtube.com/watch?v=slBwU3WapKU&t=8041s" },
     8: { title: "Java Inheritance", url: "https://www.youtube.com/watch?v=slBwU3WapKU&t=3197s" },
     9: { title: "Java Polymorphism", url: "https://www.youtube.com/watch?v=slBwU3WapKU&t=3904s" }
@@ -228,7 +249,7 @@ function openTopic(i,j){
  const quizItems=t.q.map(q=>({q,lesson:t.t,local:true}));
  const questions=quizItems.map((item,k)=>'<div class="question" data-question="'+k+'"><div class="question-title">'+(k+1)+'. '+item.q[0]+'</div><small class="quiz-origin">'+(item.local?'من الدرس الحالي':'تدريب تراكمي · '+item.lesson)+'</small>'+item.q[1].map((o,m)=>'<button class="option" data-k="'+k+'" data-m="'+m+'">'+o+'</button>').join("")+'</div>').join("");
  const video=VIDEO_LINKS[s.id]?.[j];
- const videoHtml=video&&!["ds","mp"].includes(s.id)?'<a class="video-link" href="'+video.url+'" target="_blank" rel="noopener">▶ '+video.title+'</a>':'';
+ const videoHtml=video&&!["ds","mp"].includes(s.id)?[video,...(video.extra||[])].map(v=>'<a class="video-link" href="'+v.url+'" target="_blank" rel="noopener">▶ '+v.title+'</a>').join(''):'';
 
  const terms=[...new Set(t.p.flatMap(x=>[...(x.match(/\(([A-Za-z][A-Za-z0-9 -]{1,35})\)/g)||[]).map(v=>v.slice(1,-1)),...(x.match(/<code>(.*?)<\/code>/g)||[]).map(v=>v.replace(/<\/?code>/g,''))]).filter(v=>/[A-Za-z]/.test(v)))].slice(0,10);
  app.innerHTML='<button class="back" onclick="openSubject('+i+')">← '+s.n+'</button><div class="lesson-layout view"><div><section class="lesson-card"><div class="eyebrow" style="color:'+c[0]+'">مراجعة مركّزة · '+(j+1)+' / '+s.T.length+'</div><h2 class="lesson-title">'+t.t+'</h2><ul class="lesson-points">'+t.p.map(x=>'<li>'+x+'</li>').join("")+'</ul><div class="resource-panel"><h3>مصطلحات الدرس <span class="en-sub">KEY TERMS</span></h3><div class="term-list">'+(terms.length?terms.map(x=>'<span class="term-chip">'+x+'</span>').join(""):'<span class="term-chip">English terms in lesson notes</span>')+'</div>'+videoHtml+'</div></section><section class="quiz-card"><div class="quiz-head"><h3>اختبري فهمك <span class="en-sub">KNOWLEDGE CHECK</span></h3><span class="quiz-tag">'+quizItems.length+' أسئلة تدريبية</span></div><p class="quiz-intro">جميع أسئلة هذا الاختبار من الدرس الحالي فقط، ولا تُخلط بأسئلة الدروس الأخرى.</p><div id="questions">'+questions+'</div><div class="result" id="result"></div><div class="lesson-actions"><button class="primary" id="markDone">'+(P[s.id+j]?"إلغاء إكمال الموضوع":"أنهيت المراجعة ✓")+'</button><button class="secondary" onclick="openTopic('+i+','+j+')">إعادة الاختبار ↻</button></div></section></div><aside><section class="side-card"><h3>تقدم المادة</h3><strong>'+completed(s)+' من '+s.T.length+'</strong><div class="mini-track"><i style="width:'+progress(s)+'%"></i></div><p>موضوعات أنهيتِ مراجعتها</p></section><section class="side-card"><h3>تلميحة صغيرة ✨</h3><p>حاولي الإجابة قبل فتح الخيارات، ثم راجعي النقاط التي تحتاج تثبيتًا.</p></section></aside></div>';
