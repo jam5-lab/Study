@@ -128,8 +128,57 @@ q:[["أي إشارة لا يمكن اعتراضها؟",["SIGINT","SIGTERM","SIGK
 {t:"ش9) المقاطعات INT 10H وINT 21H",p:["<code>INT xx</code> (xx من 00 إلى FFH) يستدعي روتين BIOS أو DOS: يحفظ CS:IP والأعلام في الـ stack كأنه far call.","<b>INT 10H</b> (فيديو BIOS) والدالة في <code>AH</code>. الشاشة النصية 80 عمود × 25 صف.","شائع: <code>AH=0</code> تغيير نمط العرض، <code>AH=2</code> تحديد موضع المؤشر (DH صف، DL عمود، BH صفحة)، <code>AH=6</code> مسح الشاشة/scroll مع تحديد الصفوف والأعمدة واللون، <code>AH=9</code> كتابة حرف مع لون، رسم نقاط في الوضع الرسومي.","<b>INT 21H</b> (دوال DOS): <code>AH=1</code> إدخال حرف مع echo، <code>AH=2</code> إخراج حرف من DL، <code>AH=9</code> طباعة نص ينتهي بـ <code>$</code> (العنوان في DX)، <code>AH=0AH</code> إدخال نص، <code>AH=4CH</code> إنهاء البرنامج.","قاعدة: ضع رقم الدالة في AH والمعاملات في المسجلات ثم <code>INT</code>."],q:[["الدالة 4CH في INT 21H؟",["طباعة","إنهاء البرنامج","إدخال","مسح"],1],["INT 10H مسؤولة عن؟",["الفيديو","القرص","الطابعة","الذاكرة"],0],["INT يشبه؟",["near jump","far call","MOV","LOOP"],1]]}
 ]}
 ];
+// استبعاد المصفوفات والمؤشرات من خطة الهياكل بناءً على تحديث المقرر.
+const dataStructures = S.find(course => course.id === "ds");
+if (dataStructures) dataStructures.T.splice(0, 2);
+const VIDEO_LINKS = {
+  la: {
+    9: { title: "21–Vector Spaces | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=cCIMWrB77qU" },
+    10: { title: "20–Linear Combinations | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=JECqAXf-zJc" },
+    12: { title: "28–Eigenvalues and Eigenvectors | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=Y5ADqqTc-rc" },
+    13: { title: "29–Diagonalization Part 1 | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=y3YMRcDc0QE" }
+  },
+  pr: {
+    0: { title: "Mean and Variance | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=8X8D20NdSK4&t=84s" },
+    4: { title: "Continuous Random Variables and Joint Distributions | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=crwvc-eW8t8" },
+    5: { title: "Mean and Variance | Dr. Ahmed Hagag", url: "https://www.youtube.com/watch?v=8X8D20NdSK4&t=84s" }
+  },
+  os: {
+    1: { title: "Linux Command Line Tutorial – Part 1", url: "https://www.youtube.com/watch?v=YbixL2pA1cI" },
+    2: { title: "Linux Command Line Tutorial – Part 1", url: "https://www.youtube.com/watch?v=YbixL2pA1cI" },
+    3: { title: "Linux Command Line Tutorial – Part 1", url: "https://www.youtube.com/watch?v=YbixL2pA1cI" },
+    4: { title: "Linux permissions – chmod and chown", url: "https://www.youtube.com/watch?v=kt5gxmnt1Eg&t=1740s" },
+    5: { title: "Linux redirection and pipes", url: "https://www.youtube.com/watch?v=kt5gxmnt1Eg&t=6985s" },
+    6: { title: "Bash variables and configuration", url: "https://www.youtube.com/watch?v=kt5gxmnt1Eg&t=8132s" },
+    7: { title: "grep and find commands", url: "https://www.youtube.com/watch?v=kt5gxmnt1Eg&t=2806s" },
+    8: { title: "Linux process management", url: "https://www.youtube.com/watch?v=kt5gxmnt1Eg&t=5400s" }
+  },
+  oop: {
+    1: { title: "Java OOP – Classes and Constructors", url: "https://www.youtube.com/watch?v=slBwU3WapKU&t=513s" },
+    2: { title: "Java OOP – Constructors", url: "https://www.youtube.com/watch?v=slBwU3WapKU&t=513s" },
+    3: { title: "Java primitive types and wrapper classes", url: "https://www.youtube.com/watch?v=slBwU3WapKU&t=6723s" },
+    4: { title: "this, Access Modifiers and Composition", url: "https://www.youtube.com/watch?v=slBwU3WapKU&t=1227s" },
+    5: { title: "static, final and Garbage Collection", url: "https://www.youtube.com/watch?v=slBwU3WapKU&t=5626s" },
+    6: { title: "Java Packages", url: "https://www.youtube.com/watch?v=slBwU3WapKU" },
+    7: { title: "Java Exception Handling", url: "https://www.youtube.com/watch?v=slBwU3WapKU&t=8041s" },
+    8: { title: "Java Inheritance", url: "https://www.youtube.com/watch?v=slBwU3WapKU&t=3197s" },
+    9: { title: "Java Polymorphism", url: "https://www.youtube.com/watch?v=slBwU3WapKU&t=3904s" }
+  }
+};
 let P={};try{P=JSON.parse(localStorage.getItem("studyquest-progress")||localStorage.getItem("p")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("studyquest-progress",JSON.stringify(P));localStorage.setItem("p",JSON.stringify(P))}catch(e){}};
+try {
+  if (!localStorage.getItem("studyquest-ds-array-pointer-removed-v1")) {
+    for (let oldIndex = 2; oldIndex < 11; oldIndex++) {
+      if (P["ds" + oldIndex]) P["ds" + (oldIndex - 2)] = true;
+      delete P["ds" + oldIndex];
+    }
+    delete P.ds0;
+    delete P.ds1;
+    save();
+    localStorage.setItem("studyquest-ds-array-pointer-removed-v1", "1");
+  }
+} catch (e) {}
 const app=document.getElementById("app");
 const palette=[["#7557f6","#a28aff","#f0ebff"],["#ed729c","#ff9db9","#fff0f5"],["#269b88","#62cdb5","#e5f8f2"],["#df9941","#ffc66c","#fff5df"],["#4289c9","#82bfff","#eaf5ff"],["#8662c9","#b99be9","#f2edff"]];
 let activeSubject=0,activeTopic=0;
@@ -170,9 +219,11 @@ function openTopic(i,j){
  const otherQuestions=s.T.flatMap((other,k)=>k===j?[]:other.q.map(q=>({q,lesson:other.t,local:false})));
  for(let n=0;n<Math.min(7,otherQuestions.length);n++){const item=otherQuestions[(j*7+n)%otherQuestions.length];if(!quizItems.some(x=>x.q[0]===item.q[0]))quizItems.push(item);}
  const questions=quizItems.map((item,k)=>'<div class="question" data-question="'+k+'"><div class="question-title">'+(k+1)+'. '+item.q[0]+'</div><small class="quiz-origin">'+(item.local?'من الدرس الحالي':'تدريب تراكمي · '+item.lesson)+'</small>'+item.q[1].map((o,m)=>'<button class="option" data-k="'+k+'" data-m="'+m+'">'+o+'</button>').join("")+'</div>').join("");
- const youtubeUrl='https://www.youtube.com/results?search_query='+encodeURIComponent(s.n+' '+t.t+' شرح');
+ const video=VIDEO_LINKS[s.id]?.[j];
+ const videoHtml=video&&!["ds","mp"].includes(s.id)?'<a class="video-link" href="'+video.url+'" target="_blank" rel="noopener">▶ '+video.title+'</a>':'';
+
  const terms=[...new Set(t.p.flatMap(x=>[...(x.match(/\(([A-Za-z][A-Za-z0-9 -]{1,35})\)/g)||[]).map(v=>v.slice(1,-1)),...(x.match(/<code>(.*?)<\/code>/g)||[]).map(v=>v.replace(/<\/?code>/g,''))]).filter(v=>/[A-Za-z]/.test(v)))].slice(0,10);
- app.innerHTML='<button class="back" onclick="openSubject('+i+')">← '+s.n+'</button><div class="lesson-layout view"><div><section class="lesson-card"><div class="eyebrow" style="color:'+c[0]+'">مراجعة مركّزة · '+(j+1)+' / '+s.T.length+'</div><h2 class="lesson-title">'+t.t+'</h2><ul class="lesson-points">'+t.p.map(x=>'<li>'+x+'</li>').join("")+'</ul><div class="resource-panel"><h3>مصطلحات الدرس <span class="en-sub">KEY TERMS</span></h3><div class="term-list">'+(terms.length?terms.map(x=>'<span class="term-chip">'+x+'</span>').join(""):'<span class="term-chip">English terms in lesson notes</span>')+'</div><a class="video-link" href="'+youtubeUrl+'" target="_blank" rel="noopener">▶ ابحثي عن شرح هذا الدرس على YouTube</a><span class="en-sub">YouTube lesson search · opens in a new tab</span></div></section><section class="quiz-card"><div class="quiz-head"><h3>اختبري فهمك <span class="en-sub">KNOWLEDGE CHECK</span></h3><span class="quiz-tag">'+quizItems.length+' أسئلة تدريبية</span></div><p class="quiz-intro">3 أسئلة من الدرس الحالي، وأسئلة تراكمية من دروس المادة لتوسيع التدريب.</p><div id="questions">'+questions+'</div><div class="result" id="result"></div><div class="lesson-actions"><button class="primary" id="markDone">'+(P[s.id+j]?"إلغاء إكمال الموضوع":"أنهيت المراجعة ✓")+'</button><button class="secondary" onclick="openTopic('+i+','+j+')">إعادة الاختبار ↻</button></div></section></div><aside><section class="side-card"><h3>تقدم المادة</h3><strong>'+completed(s)+' من '+s.T.length+'</strong><div class="mini-track"><i style="width:'+progress(s)+'%"></i></div><p>موضوعات أنهيتِ مراجعتها</p></section><section class="side-card"><h3>تلميحة صغيرة ✨</h3><p>حاولي الإجابة قبل فتح الخيارات، ثم راجعي النقاط التي تحتاج تثبيتًا.</p></section></aside></div>';
+ app.innerHTML='<button class="back" onclick="openSubject('+i+')">← '+s.n+'</button><div class="lesson-layout view"><div><section class="lesson-card"><div class="eyebrow" style="color:'+c[0]+'">مراجعة مركّزة · '+(j+1)+' / '+s.T.length+'</div><h2 class="lesson-title">'+t.t+'</h2><ul class="lesson-points">'+t.p.map(x=>'<li>'+x+'</li>').join("")+'</ul><div class="resource-panel"><h3>مصطلحات الدرس <span class="en-sub">KEY TERMS</span></h3><div class="term-list">'+(terms.length?terms.map(x=>'<span class="term-chip">'+x+'</span>').join(""):'<span class="term-chip">English terms in lesson notes</span>')+'</div>'+videoHtml+'</div></section><section class="quiz-card"><div class="quiz-head"><h3>اختبري فهمك <span class="en-sub">KNOWLEDGE CHECK</span></h3><span class="quiz-tag">'+quizItems.length+' أسئلة تدريبية</span></div><p class="quiz-intro">3 أسئلة من الدرس الحالي، وأسئلة تراكمية من دروس المادة لتوسيع التدريب.</p><div id="questions">'+questions+'</div><div class="result" id="result"></div><div class="lesson-actions"><button class="primary" id="markDone">'+(P[s.id+j]?"إلغاء إكمال الموضوع":"أنهيت المراجعة ✓")+'</button><button class="secondary" onclick="openTopic('+i+','+j+')">إعادة الاختبار ↻</button></div></section></div><aside><section class="side-card"><h3>تقدم المادة</h3><strong>'+completed(s)+' من '+s.T.length+'</strong><div class="mini-track"><i style="width:'+progress(s)+'%"></i></div><p>موضوعات أنهيتِ مراجعتها</p></section><section class="side-card"><h3>تلميحة صغيرة ✨</h3><p>حاولي الإجابة قبل فتح الخيارات، ثم راجعي النقاط التي تحتاج تثبيتًا.</p></section></aside></div>';
  const answers={};
  document.querySelectorAll(".option").forEach(btn=>btn.addEventListener("click",()=>{const k=Number(btn.dataset.k),m=Number(btn.dataset.m);if(answers[k]!==undefined)return;answers[k]=m;const correct=quizItems[k].q[2];btn.classList.add(m===correct?"correct":"wrong");const row=btn.parentElement;row.querySelectorAll(".option")[correct].classList.add("correct");row.querySelectorAll(".option").forEach(b=>b.disabled=true);if(Object.keys(answers).length===quizItems.length){const score=quizItems.filter((item,x)=>answers[x]===item.q[2]).length;document.getElementById("result").textContent="نتيجتك: "+score+" من "+quizItems.length+" — "+(score===t.q.length?"ممتاز! إجابات كاملة ✨":"أحسنتِ، راجعي الإجابات ثم حاولي مرة أخرى.")+".";}}));
  document.getElementById("markDone").addEventListener("click",()=>{P[s.id+j]=!P[s.id+j];save();showToast(P[s.id+j]?"تم حفظ إنجازك ✨":"تم تحديث التقدم");openTopic(i,j)});
