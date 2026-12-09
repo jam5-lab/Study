@@ -96,6 +96,20 @@ const VIDEO_LINKS = {
     8: { title: "Java Inheritance", url: "https://www.youtube.com/watch?v=slBwU3WapKU&t=3197s" },
     9: { title: "Java Polymorphism", url: "https://www.youtube.com/watch?v=slBwU3WapKU&t=3904s" }
   },
+  mp: {
+    2: { title: "محاضرة 4 (ج2) – Program Control & JMP (Rashed Academy)", url: "https://www.youtube.com/watch?v=W2WvpTK9R-4&t=692s" },
+    3: { title: "محاضرة 4 (ج2) – Conditional Jumps, CALL/RET & INT (Rashed Academy)", url: "https://www.youtube.com/watch?v=W2WvpTK9R-4&t=692s", extra: [
+      { title: "محاضرة 4 (ج2) – Interrupt Instructions (INT, IRET)", url: "https://www.youtube.com/watch?v=W2WvpTK9R-4&t=1099s" }
+    ] },
+    4: { title: "محاضرة 4 (ج2) – Data Transfer Instructions (MOV, PUSH, POP)", url: "https://www.youtube.com/watch?v=W2WvpTK9R-4&t=178s" },
+    5: { title: "محاضرة 3 – Stack Memory, PUSH and POP (Rashed Academy)", url: "https://www.youtube.com/watch?v=cxN3FSHzkS4&t=1281s" },
+    6: { title: "محاضرة 4 (ج2) – Arithmetic Instructions", url: "https://www.youtube.com/watch?v=W2WvpTK9R-4&t=304s", extra: [
+      { title: "محاضرة 3 – Flags Register and Arithmetic Examples", url: "https://www.youtube.com/watch?v=cxN3FSHzkS4&t=1632s" }
+    ] },
+    7: { title: "محاضرة 4 (ج2) – Arithmetic Instructions (MUL/DIV overview)", url: "https://www.youtube.com/watch?v=W2WvpTK9R-4&t=304s" },
+    8: { title: "محاضرة 4 (ج2) – Logical, Shift and Bit-Manipulation Instructions", url: "https://www.youtube.com/watch?v=W2WvpTK9R-4&t=445s" },
+    10: { title: "محاضرة 4 (ج2) – Interrupt Instructions (INT, IRET)", url: "https://www.youtube.com/watch?v=W2WvpTK9R-4&t=1099s" }
+  },
   ds: {
     0: { title: "#00 – Data Structures Introduction | Adel Nasim", url: "https://www.youtube.com/watch?v=owCqVRbZlbg" },
     1: { title: "#013 – Introduction to Linked List | Adel Nasim", url: "https://www.youtube.com/watch?v=t7WnaypBoNw", extra: [
@@ -244,7 +258,7 @@ function openTopic(i,j){
  const quizItems=t.q.map(q=>({q,lesson:t.t,local:true}));
  const questions=quizItems.map((item,k)=>'<div class="question" data-question="'+k+'"><div class="question-title">'+(k+1)+'. '+item.q[0]+'</div><small class="quiz-origin">'+(item.local?'من الدرس الحالي':'تدريب تراكمي · '+item.lesson)+'</small>'+item.q[1].map((o,m)=>'<button class="option" data-k="'+k+'" data-m="'+m+'">'+o+'</button>').join("")+'</div>').join("");
  const video=VIDEO_LINKS[s.id]?.[j];
- const videoHtml=video&&!["ds","mp"].includes(s.id)?[video,...(video.extra||[])].map(v=>'<a class="video-link" href="'+v.url+'" target="_blank" rel="noopener">▶ '+v.title+'</a>').join(''):'';
+ const videoHtml=video?[video,...(video.extra||[])].map(v=>'<a class="video-link" href="'+v.url+'" target="_blank" rel="noopener">▶ '+v.title+'</a>').join(''):'';
 
  const terms=[...new Set(t.p.flatMap(x=>[...(x.match(/\(([A-Za-z][A-Za-z0-9 -]{1,35})\)/g)||[]).map(v=>v.slice(1,-1)),...(x.match(/<code>(.*?)<\/code>/g)||[]).map(v=>v.replace(/<\/?code>/g,''))]).filter(v=>/[A-Za-z]/.test(v)))].slice(0,10);
  app.innerHTML='<button class="back" onclick="openSubject('+i+')">← '+s.n+'</button><div class="lesson-layout view"><div><section class="lesson-card"><div class="eyebrow" style="color:'+c[0]+'">مراجعة مركّزة · '+(j+1)+' / '+s.T.length+'</div><h2 class="lesson-title">'+t.t+'</h2><ul class="lesson-points">'+t.p.map(x=>'<li>'+x+'</li>').join("")+'</ul><div class="resource-panel"><h3>مصطلحات الدرس <span class="en-sub">KEY TERMS</span></h3><div class="term-list">'+(terms.length?terms.map(x=>'<span class="term-chip">'+x+'</span>').join(""):'<span class="term-chip">English terms in lesson notes</span>')+'</div>'+videoHtml+'</div></section><section class="quiz-card"><div class="quiz-head"><h3>اختبري فهمك <span class="en-sub">KNOWLEDGE CHECK</span></h3><span class="quiz-tag">'+quizItems.length+' أسئلة تدريبية</span></div><p class="quiz-intro">جميع أسئلة هذا الاختبار من الدرس الحالي فقط، ولا تُخلط بأسئلة الدروس الأخرى.</p><div id="questions">'+questions+'</div><div class="result" id="result"></div><div class="lesson-actions"><button class="primary" id="markDone">'+(P[s.id+j]?"إلغاء إكمال الموضوع":"أنهيت المراجعة ✓")+'</button><button class="secondary" onclick="openTopic('+i+','+j+')">إعادة الاختبار ↻</button></div></section></div><aside><section class="side-card"><h3>تقدم المادة</h3><strong>'+completed(s)+' من '+s.T.length+'</strong><div class="mini-track"><i style="width:'+progress(s)+'%"></i></div><p>موضوعات أنهيتِ مراجعتها</p></section><section class="side-card"><h3>تلميحة صغيرة ✨</h3><p>حاولي الإجابة قبل فتح الخيارات، ثم راجعي النقاط التي تحتاج تثبيتًا.</p></section></aside></div>';
