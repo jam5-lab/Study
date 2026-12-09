@@ -150,7 +150,18 @@ function home(){
 }
 function openSubject(i){
  activeSubject=i;const s=S[i],c=palette[i%palette.length];
- app.innerHTML='<button class="back" onclick="home()">← العودة لكل المواد</button><section class="course-banner" style="--tone:'+c[0]+';background:linear-gradient(110deg,'+c[0]+','+c[1]+')"><div class="big">'+s.ic+'</div><div><h2>'+s.n+'</h2><p>'+s.T.length+' موضوع للمراجعة · '+completed(s)+' موضوع مكتمل</p><p class="scope-note">'+(s.scopeNote||"المحتوى المقرر كاملًا")+'</p></div></section><div class="section-head"><div><h2>خطة المادة</h2><p>افتحي أي موضوع وابدئي المراجعة</p></div><span class="progress-label">'+progress(s)+'% منجز</span></div><section class="topic-list">'+s.T.map((t,j)=>'<button class="topic-row" onclick="openTopic('+i+','+j+')"><span class="topic-number">'+String(j+1).padStart(2,"0")+'</span><span class="topic-title">'+t.t+'</span><span class="topic-check">'+(P[s.id+j]?"✓ مكتمل":"")+'</span><span class="topic-arrow">‹</span></button>').join("")+'</section>';
+ app.innerHTML='<button class="back" onclick="home()">← العودة لكل المواد</button><section class="course-banner" style="--tone:'+c[0]+';background:linear-gradient(110deg,'+c[0]+','+c[1]+')"><div class="big">'+s.ic+'</div><div><h2>'+s.n+'</h2><p>'+s.T.length+' موضوع للمراجعة · '+completed(s)+' موضوع مكتمل</p><p class="scope-note">'+(s.scopeNote||"المحتوى المقرر كاملًا")+'</p></div></section><div class="section-head"><div><h2>خطة المادة</h2><p>افتحي أي موضوع وابدئي المراجعة</p></div><span class="progress-label">'+progress(s)+'% منجز</span></div><section class="topic-list">'+s.T.map((t,j)=>'<button class="topic-row" onclick="openTopic('+i+','+j+')"><span class="topic-number">'+String(j+1).padStart(2,"0")+'</span><span class="topic-title">'+t.t+'</span><span class="topic-check">'+(P[s.id+j]?"✓ مكتمل":"")+'</span><span class="topic-arrow">‹</span></button>').join("")+'</section><button class="primary" style="margin-top:16px;width:100%" onclick="openCourseQuiz('+i+')">اختبار شامل للمادة · FINAL COURSE EXAM</button>';
+ window.scrollTo(0,0);
+}
+function openCourseQuiz(i){
+ const s=S[i];
+ const bank=s.T.flatMap(t=>t.q.map(q=>({q,lesson:t.t})));
+ const count=Math.min(20,bank.length);
+ const items=Array.from({length:count},(_,n)=>bank[(i*11+n)%bank.length]);
+ const markup=items.map((item,k)=>'<div class="question"><div class="question-title">'+(k+1)+'. '+item.q[0]+'</div><small class="quiz-origin">'+item.lesson+'</small>'+item.q[1].map((o,m)=>'<button class="option" data-k="'+k+'" data-m="'+m+'">'+o+'</button>').join("")+'</div>').join("");
+ app.innerHTML='<button class="back" onclick="openSubject('+i+')">← '+s.n+'</button><section class="quiz-card view"><div class="quiz-head"><h2 class="lesson-title">الاختبار الشامل <span class="en-sub">FINAL COURSE EXAM</span></h2><span class="quiz-tag">'+count+' سؤالًا</span></div><p class="quiz-intro">أسئلة متنوعة مجمعة من موضوعات المادة. أكملي الإجابة لمعرفة نتيجتك.</p>'+markup+'<div class="result" id="courseResult"></div><button class="secondary" style="margin-top:12px" onclick="openCourseQuiz('+i+')">إعادة الاختبار ↻</button></section>';
+ const answers={};
+ document.querySelectorAll(".option").forEach(btn=>btn.addEventListener("click",()=>{const k=Number(btn.dataset.k),m=Number(btn.dataset.m);if(answers[k]!==undefined)return;answers[k]=m;const correct=items[k].q[2];btn.classList.add(m===correct?"correct":"wrong");const row=btn.parentElement;row.querySelectorAll(".option")[correct].classList.add("correct");row.querySelectorAll(".option").forEach(b=>b.disabled=true);if(Object.keys(answers).length===items.length){const score=items.filter((item,x)=>answers[x]===item.q[2]).length;document.getElementById("courseResult").textContent="النتيجة: "+score+" من "+items.length+" — "+Math.round(score/items.length*100)+"%";}}));
  window.scrollTo(0,0);
 }
 function openTopic(i,j){
