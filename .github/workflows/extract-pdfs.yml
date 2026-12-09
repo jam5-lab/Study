@@ -12,6 +12,7 @@ permissions:
 jobs:
   extract:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Install PDF tools
@@ -43,7 +44,22 @@ jobs:
               rm -rf "extracted/tmp-$base"
             fi
             final_chars="$(wc -m < "extracted/$base.txt" 2>/dev/null || echo 0)"
-            printf '%s | pages=%s | extracted_chars=%s\n' "$(basename "$f")" "$pages" "$final_chars" >> extracted/inventory.txt
+            ocr_pages=0
+            mkdir -p "extracted/ocr-$base"
+            for ((page=1; page<=pages; page++)); do
+              page_text="$(pdftotext -f "$page" -l "$page" "$f" - 2>/dev/null || true)"
+              page_chars="$(printf '%s' "$page_text" | wc -m)"
+              if [ "$page_chars" -lt 80 ]; then
+                prefix="extracted/ocr-$base/page"
+                pdftoppm -f "$page" -l "$page" -r 120 -singlefile -png "$f" "$prefix" >/dev/null 2>&1 || continue
+                if [ -f "$prefix.png" ]; then
+                  tesseract "$prefix.png" stdout -l eng+ara --psm 6 2>/dev/null > "extracted/ocr-$base/page-$page.txt" || true
+                  rm -f "$prefix.png"
+                  ocr_pages=$((ocr_pages+1))
+                fi
+              fi
+            done
+            printf '%s | pages=%s | extracted_chars=%s | ocr_pages=%s\n' "$(basename "$f")" "$pages" "$final_chars" "$ocr_pages" >> extracted/inventory.txt
           done
       - uses: actions/upload-artifact@v4
         with:
