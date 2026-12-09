@@ -168,15 +168,25 @@ const VIDEO_LINKS = {
 let P={};try{P=JSON.parse(localStorage.getItem("studyquest-progress")||localStorage.getItem("p")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("studyquest-progress",JSON.stringify(P));localStorage.setItem("p",JSON.stringify(P))}catch(e){}};
 try {
-  if (!localStorage.getItem("studyquest-ds-array-pointer-removed-v1")) {
-    for (let oldIndex = 2; oldIndex < 11; oldIndex++) {
-      if (P["ds" + oldIndex]) P["ds" + (oldIndex - 2)] = true;
-      delete P["ds" + oldIndex];
+  if (!localStorage.getItem("studyquest-ds-array-pointer-removed-v2")) {
+    const wasV1 = !!localStorage.getItem("studyquest-ds-array-pointer-removed-v1");
+    if (wasV1) {
+      // إذا فُتحت النسخة السابقة بالفعل، انقل ما تبقى من ds2..ds8 إلى الفهارس الجديدة.
+      for (let oldIndex = 8; oldIndex >= 2; oldIndex--) {
+        if (P["ds" + oldIndex]) P["ds" + (oldIndex - 2)] = true;
+        delete P["ds" + oldIndex];
+      }
+    } else {
+      // الترحيل الصحيح للمستخدمين الذين لم يفتحوا النسخة السابقة بعد.
+      delete P.ds0;
+      delete P.ds1;
+      for (let oldIndex = 10; oldIndex >= 2; oldIndex--) {
+        if (P["ds" + oldIndex]) P["ds" + (oldIndex - 2)] = true;
+        delete P["ds" + oldIndex];
+      }
     }
-    delete P.ds0;
-    delete P.ds1;
     save();
-    localStorage.setItem("studyquest-ds-array-pointer-removed-v1", "1");
+    localStorage.setItem("studyquest-ds-array-pointer-removed-v2", "1");
   }
 } catch (e) {}
 const app=document.getElementById("app");
