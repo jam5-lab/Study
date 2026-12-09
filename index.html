@@ -308,7 +308,7 @@ function renderQuizQuestion(item,k){
 function bindQuizOptions(items,resultId,kind){
  const objective=items.filter(item=>!item.essay);
  const answers={};
- document.querySelectorAll("#"+resultId.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+" .option").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".quiz-card .option").forEach(btn=>btn.addEventListener("click",()=>{
   const k=Number(btn.dataset.k),m=Number(btn.dataset.m);
   if(answers[k]!==undefined)return;
   answers[k]=m;
