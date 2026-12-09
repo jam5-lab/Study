@@ -24,7 +24,7 @@
 @media(max-width:390px){.hero-art{display:none}.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.stat{display:block;text-align:center}.stat-ico{margin:0 auto 5px}.top-actions .pill{padding:8px}.search{width:42vw}}
 
 /* Bilingual learning aids and lesson resources */
-.resource-panel{margin-top:16px;padding:15px;border:1px solid var(--line);border-radius:16px;background:#fcfbff}.resource-panel h3{font:800 15px 'Baloo Bhaijaan 2';margin:0 0 8px}.en-sub{display:block;font:600 10px/1.5 Arial,sans-serif;color:var(--muted);direction:ltr;text-align:right;letter-spacing:.2px}.term-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.term-chip{direction:ltr;unicode-bidi:embed;background:#f0ebff;color:#5d46c4;border:1px solid #e4dcff;border-radius:9px;padding:4px 8px;font:600 11px Arial,sans-serif}.video-link{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:9px 12px;border-radius:11px;background:#fff0f2;color:#b72e4e;text-decoration:none;font-weight:800;font-size:12px}.video-link:hover{background:#ffe1e8}.quiz-origin{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:3px}.quiz-intro{font-size:11px;color:var(--muted);margin:5px 0 0}
+.resource-panel{margin-top:16px;padding:15px;border:1px solid var(--line);border-radius:16px;background:#fcfbff}.resource-panel h3{font:800 15px 'Baloo Bhaijaan 2';margin:0 0 8px}.en-sub{display:block;font:600 10px/1.5 Arial,sans-serif;color:var(--muted);direction:ltr;text-align:right;letter-spacing:.2px}.term-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.term-chip{direction:ltr;unicode-bidi:embed;background:#f0ebff;color:#5d46c4;border:1px solid #e4dcff;border-radius:9px;padding:4px 8px;font:600 11px Arial,sans-serif}.video-link{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:9px 12px;border-radius:11px;background:#fff0f2;color:#b72e4e;text-decoration:none;font-weight:800;font-size:12px}.video-link:hover{background:#ffe1e8}.quiz-origin{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:3px}.essay-label{display:inline-block;margin:8px 0 4px;padding:3px 9px;border-radius:8px;background:#fff3d7;color:#805b16;font-size:10px;font-weight:800}.essay-answer{display:block;width:100%;min-height:100px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;color:var(--ink);font:inherit;font-size:12px;direction:auto}.essay-key{margin:8px 0;color:var(--purple);font-size:12px}.essay-key summary{cursor:pointer;font-weight:700}.essay-key p{margin:6px 0;padding:10px;background:#f6f2ff;border-radius:10px;color:var(--ink);font-size:12px;direction:ltr;text-align:left}.quiz-intro{font-size:11px;color:var(--muted);margin:5px 0 0}
 </style>
 </head>
 <body>
@@ -283,35 +283,32 @@ function openSubject(i){
  app.innerHTML='<button class="back" onclick="home()">← العودة لكل المواد</button><section class="course-banner" style="--tone:'+c[0]+';background:linear-gradient(110deg,'+c[0]+','+c[1]+')"><div class="big">'+s.ic+'</div><div><h2>'+s.n+'</h2><p>'+s.T.length+' موضوع للمراجعة · '+completed(s)+' موضوع مكتمل</p><p class="scope-note">'+(s.scopeNote||"المحتوى المقرر كاملًا")+'</p></div></section><div class="section-head"><div><h2>خطة المادة</h2><p>افتحي أي موضوع وابدئي المراجعة</p></div><span class="progress-label">'+progress(s)+'% منجز</span></div><section class="topic-list">'+s.T.map((t,j)=>'<button class="topic-row" onclick="openTopic('+i+','+j+')"><span class="topic-number">'+String(j+1).padStart(2,"0")+'</span><span class="topic-title">'+t.t+'</span><span class="topic-check">'+(P[s.id+j]?"✓ مكتمل":"")+'</span><span class="topic-arrow">‹</span></button>').join("")+'</section><button class="primary" style="margin-top:16px;width:100%" onclick="openCourseQuiz('+i+')">اختبار شامل للمادة · FINAL COURSE EXAM</button>';
  window.scrollTo(0,0);
 }
-function openCourseQuiz(i){
- const s=S[i];
- const lessonBank=s.T.flatMap(t=>t.q.map(q=>({q,lesson:t.t,source:"lesson"})));
- const seen=new Set(lessonBank.map(item=>normalizeQuizQuestion(item.q[0])));
- const compilationBank=(window.STUDY_FINAL_BANK?.[s.id]||[])
-  .map(row=>({q:[row[0],row[1],row[2]],lesson:row[3],source:"compilation"}))
-  .filter(item=>{
-   const key=normalizeQuizQuestion(item.q[0]);
-   if(seen.has(key)) return false;
-   seen.add(key);
-   return true;
-  });
- const count=Math.min(40,lessonBank.length+compilationBank.length);
- const lessonCount=Math.min(Math.ceil(count/2),lessonBank.length);
- const compilationCount=Math.min(count-lessonCount,compilationBank.length);
- let items=[
-  ...sampleQuizItems(lessonBank,lessonCount),
-  ...sampleQuizItems(compilationBank,compilationCount)
- ];
- if(items.length<count){
-  const used=new Set(items.map(item=>item.q[0]));
-  items.push(...sampleQuizItems(lessonBank.filter(item=>!used.has(item.q[0])),count-items.length));
+const COMPILATION_TOPIC_INDEX = {"pr":{"Descriptive statistics":0,"Sampling distributions":9,"Confidence intervals":10,"Hypothesis testing":11,"Normal distribution":8,"Estimation":10,"Probability distributions":4,"Probability rules":2,"Poisson distribution":7,"Conditional probability":2,"Expectation and variance":5,"Binomial distribution":6,"Discrete distributions":4},"la":{"Matrix operations":2,"Determinants":5,"Inverse of a matrix":4,"Linear dependence":10,"Cramer's rule":8,"Linear combinations":10,"Eigenvalues":12,"Eigenvectors":12,"Diagonalization":13,"Gaussian elimination":1,"Systems of linear equations":0,"Matrix properties":3,"Inner products":11,"Linear independence":10},"mp":{"Assembly directives":0,"Stack instructions":5,"Arithmetic instructions":6,"Logical instructions":8,"Shift instructions":8,"Comparison and flags":6,"Data movement":4,"Multiplication":7,"Division":7,"Program control":3,"Interrupts":10},"ds":{"Structures":0,"Linked lists":1,"Stack":2,"Queue":3,"Binary trees and BST":4,"Heap":5,"Searching":6,"Sorting":7,"Big-O":8},"os":{"Linux command line":1,"Linux and Unix":0,"Files and directories":2,"Archiving and compression":3,"Permissions":4,"Redirection and pipes":5,"grep and find":7},"oop":{"Java classes and objects":1,"Constructors":2,"OOP concepts":0,"Java basics":0,"Inheritance":8,"Polymorphism":9,"Access modifiers":4,"Packages and import":6,"Exception handling":7,"Interfaces":9,"Composition":4}};
+function compilationItemsForCourse(s){
+ const topicMap=COMPILATION_TOPIC_INDEX[s.id]||{};
+ const rows=window.STUDY_FINAL_BANK?.[s.id]||[];
+ const seen=new Set();
+ return rows.map(row=>{
+  const topicIndex=topicMap[row[3]];
+  if(topicIndex===undefined||!s.T[topicIndex]) return null;
+  const key=normalizeQuizQuestion(row[0]);
+  if(seen.has(key)) return null;
+  seen.add(key);
+  return {q:[row[0],row[1]||[],row[2]],lesson:s.T[topicIndex].t,source:"compilation",topicIndex,essay:row[4]==="essay",answer:row[5]||""};
+ }).filter(Boolean);
+}
+function renderQuizQuestion(item,k){
+ const source=item.source==="compilation"?"من التجميعات":"من دروس الموقع";
+ const heading='<div class="question-title">'+(k+1)+'. '+item.q[0]+'</div><small class="quiz-origin">'+source+' · '+item.lesson+'</small>';
+ if(item.essay){
+  return '<div class="question essay-question" data-question="'+k+'">'+heading+'<span class="essay-label">سؤال مقالي · ESSAY</span><textarea class="essay-answer" rows="4" placeholder="اكتبي خطوات الحل أو التفسير هنا..."></textarea><details class="essay-key"><summary>إظهار إجابة إرشادية</summary><p>'+item.answer+'</p></details></div>';
  }
- items=sampleQuizItems(items,items.length);
- const markup=items.map((item,k)=>'<div class="question"><div class="question-title">'+(k+1)+'. '+item.q[0]+'</div><small class="quiz-origin">'+(item.source==="compilation"?"من التجميعات · ":"من دروس الموقع · ")+item.lesson+'</small>'+item.q[1].map((o,m)=>'<button class="option" data-k="'+k+'" data-m="'+m+'">'+o+'</button>').join("")+'</div>').join("");
- app.innerHTML='<button class="back" onclick="openSubject('+i+')">← '+s.n+'</button><section class="quiz-card view"><div class="quiz-head"><h2 class="lesson-title">الاختبار الشامل <span class="en-sub">FINAL COURSE EXAM</span></h2><span class="quiz-tag">'+count+' سؤالًا</span></div><p class="quiz-intro">يضم الاختبار أسئلة من دروس الموقع والتجميعات السابقة. تُختار مجموعة متنوعة عند كل إعادة للاختبار.</p>'+markup+'<div class="result" id="courseResult"></div><button class="secondary" style="margin-top:12px" onclick="openCourseQuiz('+i+')">إعادة الاختبار ↻</button></section>';
- translateQuizContent(app);
+ return '<div class="question" data-question="'+k+'">'+heading+item.q[1].map((o,m)=>'<button class="option" data-k="'+k+'" data-m="'+m+'">'+o+'</button>').join("")+'</div>';
+}
+function bindQuizOptions(items,resultId,kind){
+ const objective=items.filter(item=>!item.essay);
  const answers={};
- document.querySelectorAll(".option").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll("#"+resultId.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+" .option").forEach(btn=>btn.addEventListener("click",()=>{
   const k=Number(btn.dataset.k),m=Number(btn.dataset.m);
   if(answers[k]!==undefined)return;
   answers[k]=m;
@@ -320,24 +317,40 @@ function openCourseQuiz(i){
   const row=btn.parentElement;
   row.querySelectorAll(".option")[correct].classList.add("correct");
   row.querySelectorAll(".option").forEach(b=>b.disabled=true);
-  if(Object.keys(answers).length===items.length){
-   const score=items.filter((item,x)=>answers[x]===item.q[2]).length;
-   document.getElementById("courseResult").textContent="النتيجة: "+score+" من "+items.length+" — "+Math.round(score/items.length*100)+"%";
+  if(Object.keys(answers).length===objective.length){
+   const score=objective.filter(item=>answers[items.indexOf(item)]===item.q[2]).length;
+   const result=document.getElementById(resultId);
+   if(result) result.textContent=(kind==="lesson"?"نتيجتك: ":"نتيجة الاختيار من متعدد: ")+score+" من "+objective.length+" — "+Math.round(score/objective.length*100)+"%. "+(items.some(item=>item.essay)?"راجعي إجابات الأسئلة المقالية من الإجابة الإرشادية.":"");
   }
  }));
+}
+function openCourseQuiz(i){
+ const s=S[i];
+ const lessonBank=s.T.flatMap(t=>t.q.map(q=>({q,lesson:t.t,source:"lesson",essay:false})));
+ const compilationBank=compilationItemsForCourse(s);
+ const count=Math.min(50,lessonBank.length+compilationBank.length);
+ const lessonCount=Math.max(0,count-compilationBank.length);
+ let items=[...compilationBank,...sampleQuizItems(lessonBank,lessonCount)];
+ items=sampleQuizItems(items,items.length);
+ const markup=items.map((item,k)=>renderQuizQuestion(item,k)).join("");
+ app.innerHTML='<button class="back" onclick="openSubject('+i+')">← '+s.n+'</button><section class="quiz-card view"><div class="quiz-head"><h2 class="lesson-title">الاختبار الشامل <span class="en-sub">FINAL COURSE EXAM</span></h2><span class="quiz-tag">'+count+' سؤالًا</span></div><p class="quiz-intro">يتضمن جميع أسئلة التجميعات المرتبطة بالمقرر، مع أسئلة إضافية من الدروس للوصول إلى نحو 50 سؤالًا. الأسئلة المقالية تُراجع بإجابة إرشادية.</p>'+markup+'<div class="result" id="courseResult"></div><button class="secondary" style="margin-top:12px" onclick="openCourseQuiz('+i+')">إعادة الاختبار ↻</button></section>';
+ translateQuizContent(app);
+ bindQuizOptions(items,"courseResult","final");
  window.scrollTo(0,0);
 }
 function openTopic(i,j){
  activeSubject=i;activeTopic=j;const s=S[i],t=s.T[j],c=palette[i%palette.length];
- const quizItems=t.q.map(q=>({q,lesson:t.t,local:true}));
- const questions=quizItems.map((item,k)=>'<div class="question" data-question="'+k+'"><div class="question-title">'+(k+1)+'. '+item.q[0]+'</div><small class="quiz-origin">'+(item.local?'من الدرس الحالي':'تدريب تراكمي · '+item.lesson)+'</small>'+item.q[1].map((o,m)=>'<button class="option" data-k="'+k+'" data-m="'+m+'">'+o+'</button>').join("")+'</div>').join("");
+ const localItems=t.q.map(q=>({q,lesson:t.t,source:"lesson",essay:false}));
+ const seen=new Set(localItems.map(item=>normalizeQuizQuestion(item.q[0])));
+ const added=compilationItemsForCourse(s).filter(item=>item.topicIndex===j&&!seen.has(normalizeQuizQuestion(item.q[0])));
+ const quizItems=[...localItems,...added];
+ const questions=quizItems.map((item,k)=>renderQuizQuestion(item,k)).join("");
  const video=VIDEO_LINKS[s.id]?.[j];
  const videoHtml=video?[video,...(video.extra||[])].map(v=>'<a class="video-link" href="'+v.url+'" target="_blank" rel="noopener">▶ '+v.title+'</a>').join(''):'';
-
  const terms=[...new Set(t.p.flatMap(x=>[...(x.match(/\(([A-Za-z][A-Za-z0-9 -]{1,35})\)/g)||[]).map(v=>v.slice(1,-1)),...(x.match(/<code>(.*?)<\/code>/g)||[]).map(v=>v.replace(/<\/?code>/g,''))]).filter(v=>/[A-Za-z]/.test(v)))].slice(0,10);
- app.innerHTML='<button class="back" onclick="openSubject('+i+')">← '+s.n+'</button><div class="lesson-layout view"><div><section class="lesson-card"><div class="eyebrow" style="color:'+c[0]+'">مراجعة مركّزة · '+(j+1)+' / '+s.T.length+'</div><h2 class="lesson-title">'+t.t+'</h2><ul class="lesson-points">'+t.p.map(x=>'<li>'+x+'</li>').join("")+'</ul><div class="resource-panel"><h3>مصطلحات الدرس <span class="en-sub">KEY TERMS</span></h3><div class="term-list">'+(terms.length?terms.map(x=>'<span class="term-chip">'+x+'</span>').join(""):'<span class="term-chip">English terms in lesson notes</span>')+'</div>'+videoHtml+'</div></section><section class="quiz-card"><div class="quiz-head"><h3>اختبري فهمك <span class="en-sub">KNOWLEDGE CHECK</span></h3><span class="quiz-tag">'+quizItems.length+' أسئلة تدريبية</span></div><p class="quiz-intro">جميع أسئلة هذا الاختبار من الدرس الحالي فقط، ولا تُخلط بأسئلة الدروس الأخرى.</p><div id="questions">'+questions+'</div><div class="result" id="result"></div><div class="lesson-actions"><button class="primary" id="markDone">'+(P[s.id+j]?"إلغاء إكمال الموضوع":"أنهيت المراجعة ✓")+'</button><button class="secondary" onclick="openTopic('+i+','+j+')">إعادة الاختبار ↻</button></div></section></div><aside><section class="side-card"><h3>تقدم المادة</h3><strong>'+completed(s)+' من '+s.T.length+'</strong><div class="mini-track"><i style="width:'+progress(s)+'%"></i></div><p>موضوعات أنهيتِ مراجعتها</p></section><section class="side-card"><h3>تلميحة صغيرة ✨</h3><p>حاولي الإجابة قبل فتح الخيارات، ثم راجعي النقاط التي تحتاج تثبيتًا.</p></section></aside></div>';
- const answers={};
- document.querySelectorAll(".option").forEach(btn=>btn.addEventListener("click",()=>{const k=Number(btn.dataset.k),m=Number(btn.dataset.m);if(answers[k]!==undefined)return;answers[k]=m;const correct=quizItems[k].q[2];btn.classList.add(m===correct?"correct":"wrong");const row=btn.parentElement;row.querySelectorAll(".option")[correct].classList.add("correct");row.querySelectorAll(".option").forEach(b=>b.disabled=true);if(Object.keys(answers).length===quizItems.length){const score=quizItems.filter((item,x)=>answers[x]===item.q[2]).length;document.getElementById("result").textContent="نتيجتك: "+score+" من "+quizItems.length+" — "+(score===t.q.length?"ممتاز! إجابات كاملة ✨":"أحسنتِ، راجعي الإجابات ثم حاولي مرة أخرى.")+".";}}));
+ app.innerHTML='<button class="back" onclick="openSubject('+i+')">← '+s.n+'</button><div class="lesson-layout view"><div><section class="lesson-card"><div class="eyebrow" style="color:'+c[0]+'">مراجعة مركّزة · '+(j+1)+' / '+s.T.length+'</div><h2 class="lesson-title">'+t.t+'</h2><ul class="lesson-points">'+t.p.map(x=>'<li>'+x+'</li>').join("")+'</ul><div class="resource-panel"><h3>مصطلحات الدرس <span class="en-sub">KEY TERMS</span></h3><div class="term-list">'+(terms.length?terms.map(x=>'<span class="term-chip">'+x+'</span>').join(""):'<span class="term-chip">English terms in lesson notes</span>')+'</div>'+videoHtml+'</div></section><section class="quiz-card"><div class="quiz-head"><h3>اختبري فهمك <span class="en-sub">KNOWLEDGE CHECK</span></h3><span class="quiz-tag">'+quizItems.length+' سؤالًا تدريبيًا</span></div><p class="quiz-intro">يجمع هذا الاختبار أسئلة الدرس وأسئلة التجميعات المطابقة لموضوعه، بما فيها الأسئلة المقالية.</p><div id="questions">'+questions+'</div><div class="result" id="result"></div><div class="lesson-actions"><button class="primary" id="markDone">'+(P[s.id+j]?"إلغاء إكمال الموضوع":"أنهيت المراجعة ✓")+'</button><button class="secondary" onclick="openTopic('+i+','+j+')">إعادة الاختبار ↻</button></div></section></div><aside><section class="side-card"><h3>تقدم المادة</h3><strong>'+completed(s)+' من '+s.T.length+'</strong><div class="mini-track"><i style="width:'+progress(s)+'%"></i></div><p>موضوعات أنهيتِ مراجعتها</p></section><section class="side-card"><h3>تلميحة صغيرة ✨</h3><p>حاولي الإجابة قبل فتح الخيارات، ثم راجعي النقاط التي تحتاج تثبيتًا.</p></section></aside></div>';
+ translateQuizContent(app);
+ bindQuizOptions(quizItems,"result","lesson");
  document.getElementById("markDone").addEventListener("click",()=>{P[s.id+j]=!P[s.id+j];save();showToast(P[s.id+j]?"تم حفظ إنجازك ✨":"تم تحديث التقدم");openTopic(i,j)});
  window.scrollTo(0,0);
 }
