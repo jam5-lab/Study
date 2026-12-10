@@ -100,14 +100,14 @@ window.STUDY_FINAL_BANK.oop = [
     "Inheritance"
   ],
   [
-    "Java classes support multiple inheritance directly through:",
+    "In Java, when must a subclass constructor call super(...) if it explicitly invokes a superclass constructor?",
     [
-      "extends with two classes",
-      "implements with two classes only",
-      "Neither; a class cannot extend multiple classes",
-      "constructors"
+      "After the first method call",
+      "As the first statement in the constructor",
+      "At the end of the constructor",
+      "It can appear anywhere"
     ],
-    2,
+    1,
     "Inheritance"
   ],
   [
@@ -320,12 +320,12 @@ window.STUDY_FINAL_BANK.oop = [
     "Constructors"
   ],
   [
-    "Explain the difference between method overloading and method overriding in Java.",
+    "Explain what an abstract class and an abstract method are in Java, and what a concrete subclass must do.",
     [],
     null,
-    "Polymorphism",
+    "Abstract classes",
     "essay",
-    "Overloading uses the same method name with different parameter lists, usually in the same class, and is resolved at compile time. Overriding provides a subclass implementation with the same signature as an inherited method and supports runtime polymorphism."
+    "An abstract class cannot be instantiated directly and is used as a base class. An abstract method has no implementation body. A concrete subclass must implement all inherited abstract methods; otherwise, the subclass must also be declared abstract."
   ],
   [
     "Describe encapsulation in Java and explain how private fields and public methods support it.",
@@ -366,14 +366,14 @@ window.STUDY_FINAL_BANK.oop = [
     "Inheritance"
   ],
   [
-    "Does Java support multiple inheritance through classes?",
+    "Which superclass members cannot be accessed directly by a subclass because of their access modifier?",
     [
-      "Yes, without restriction",
-      "No",
-      "Only with constructors",
-      "Only for abstract classes"
+      "public",
+      "protected",
+      "private",
+      "package-private in the same package"
     ],
-    1,
+    2,
     "Inheritance"
   ],
   [
