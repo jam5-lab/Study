@@ -254,7 +254,7 @@ window.STUDY_FINAL_BANK.mp = [
     "Program control"
   ],
   [
-    "Which register pair is saved by an interrupt service routine as part of the 8086 interrupt return context?",
+    "Which two registers form the 8086 interrupt return address pushed by the CPU?",
     [
       "DS:ES",
       "CS:IP",
@@ -366,15 +366,15 @@ window.STUDY_FINAL_BANK.mp = [
     "The interrupt type selects an entry in the interrupt vector table containing the handler address. The CPU saves return context, transfers control to the interrupt service routine, and the handler preserves any registers it changes and returns with IRET."
   ],
   [
-    "Which of the following 8086 instructions is illegal?",
+    "Which instruction returns from an 8086 interrupt service routine and restores FLAGS, CS, and IP?",
     [
-      "MOV AX, BX",
-      "MOV [SI], AL",
-      "MOV CS, 1234H",
-      "MOV AL, BL"
+      "RET",
+      "RETF",
+      "IRET",
+      "INT"
     ],
     2,
-    "8086 instructions"
+    "Interrupts"
   ],
   [
     "Which addressing mode does not require a memory access to obtain the operand?",
