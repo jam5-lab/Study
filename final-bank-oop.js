@@ -344,25 +344,25 @@ window.STUDY_FINAL_BANK.oop = [
     "Inheritance models an IS-A relationship, such as class Dog extends Animal. Composition models a HAS-A relationship, such as class Car containing an Engine field. Composition combines objects without making one a subtype of the other."
   ],
   [
-    "Inheritance is most directly used to model which relationship?",
+    "Which keyword prevents an instance method from being overridden in a subclass?",
     [
-      "HAS-A",
-      "IS-A",
-      "PART-OF-A",
-      "USES-A"
+      "static",
+      "final",
+      "abstract",
+      "protected"
     ],
     1,
-    "Inheritance"
+    "static and final"
   ],
   [
-    "Which Java statement correctly makes class B inherit from class A?",
+    "What does the @Override annotation help the Java compiler verify?",
     [
-      "class B inherits A {}",
-      "class B extends A {}",
-      "class B implements A {}",
-      "class B : A {}"
+      "That a method correctly overrides an inherited method",
+      "That a field is constant",
+      "That a class belongs to a package",
+      "That a constructor is overloaded"
     ],
-    1,
+    0,
     "Inheritance"
   ],
   [
@@ -377,12 +377,14 @@ window.STUDY_FINAL_BANK.oop = [
     "Inheritance"
   ],
   [
-    "Is a constructor definition mandatory in every Java class?",
+    "Which method provides a string representation of an object and is used by println when printing the object?",
     [
-      "Yes",
-      "No"
+      "toString()",
+      "equals()",
+      "main()",
+      "hashCode()"
     ],
-    1,
-    "Constructors"
+    0,
+    "Java classes and objects"
   ]
 ];
