@@ -1,7 +1,7 @@
-name: Extract study PDFs
+name: Extract study PDFs (audit fast)
 on:
   push:
-    branches: [main]
+    branches: [audit/match-all-subjects]
     paths:
       - '*.pdf'
       - '.github/workflows/extract-pdfs.yml'
@@ -12,14 +12,14 @@ permissions:
 jobs:
   extract:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Install PDF tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-ara
-      - name: Extract text and inventory
+          sudo apt-get install -y poppler-utils
+      - name: Extract embedded text without OCR
         shell: bash
         run: |
           mkdir -p extracted
@@ -30,39 +30,13 @@ jobs:
             [ -f "$f" ] || continue
             base="$(basename "${f%.pdf}")"
             pages="$(pdfinfo "$f" | awk '/^Pages:/ {print $2}')"
-            pdftotext -layout "$f" "extracted/$base.txt" || true
+            pdftotext -layout -enc UTF-8 "$f" "extracted/$base.txt" || true
             chars="$(wc -m < "extracted/$base.txt" 2>/dev/null || echo 0)"
-            if [ "$chars" -lt 300 ]; then
-              echo "OCR fallback at 120 DPI: $f" >&2
-              mkdir -p "extracted/tmp-$base"
-              pdftoppm -r 120 -png "$f" "extracted/tmp-$base/page" >/dev/null 2>&1
-              for p in extracted/tmp-"$base"/page-*.png; do
-                [ -f "$p" ] || continue
-                tesseract "$p" stdout -l ara+eng 2>/dev/null >> "extracted/$base.txt" || true
-                printf '\n\n' >> "extracted/$base.txt"
-              done
-              rm -rf "extracted/tmp-$base"
-            fi
-            final_chars="$(wc -m < "extracted/$base.txt" 2>/dev/null || echo 0)"
-            ocr_pages=0
-            mkdir -p "extracted/ocr-$base"
-            for ((page=1; page<=pages; page++)); do
-              page_text="$(pdftotext -f "$page" -l "$page" "$f" - 2>/dev/null || true)"
-              page_chars="$(printf '%s' "$page_text" | wc -m)"
-              if [ "$page_chars" -lt 80 ]; then
-                prefix="extracted/ocr-$base/page"
-                pdftoppm -f "$page" -l "$page" -r 120 -singlefile -png "$f" "$prefix" >/dev/null 2>&1 || continue
-                if [ -f "$prefix.png" ]; then
-                  tesseract "$prefix.png" stdout -l eng+ara --psm 6 2>/dev/null > "extracted/ocr-$base/page-$page.txt" || true
-                  rm -f "$prefix.png"
-                  ocr_pages=$((ocr_pages+1))
-                fi
-              fi
-            done
-            printf '%s | pages=%s | extracted_chars=%s | ocr_pages=%s\n' "$(basename "$f")" "$pages" "$final_chars" "$ocr_pages" >> extracted/inventory.txt
+            printf '%s | pages=%s | extracted_chars=%s | OCR=skipped-for-speed\n' "$(basename "$f")" "$pages" "$chars" >> extracted/inventory.txt
           done
+          echo "Extraction completed. Files with very low character counts need OCR review." >> extracted/inventory.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: study-pdf-text
+          name: study-pdf-text-fast-audit
           path: extracted/
           retention-days: 7
