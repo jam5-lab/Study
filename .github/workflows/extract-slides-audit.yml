@@ -1,0 +1,51 @@
+name: Extract searchable slide PDFs for audit
+on:
+  push:
+    branches: [audit/slide-source-text]
+    paths:
+      - '.github/workflows/extract-slides-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PDF tools
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Extract only the six course slide sources
+        shell: bash
+        run: |
+          mkdir -p extracted
+          : > extracted/inventory.txt
+          files=(
+            "هياكل_searchable (1).pdf"
+            "Microprocessors_Assembly_searchable (1).pdf"
+            "إحصاء_واحتمالات_searchable (1).pdf"
+            "جبر خطي .pdf"
+            "سلايدات_شيئية_searchable (1).pdf"
+            "مقدمة في نظم .pdf"
+          )
+          for f in "${files[@]}"; do
+            if [ ! -f "$f" ]; then
+              echo "MISSING | $f" >> extracted/inventory.txt
+              continue
+            fi
+            base="$(basename "${f%.pdf}")"
+            pages="$(pdfinfo "$f" | awk '/^Pages:/ {print $2}')"
+            pdftotext -layout "$f" "extracted/$base.txt"
+            chars="$(wc -m < "extracted/$base.txt")"
+            low_text_pages=0
+            for ((page=1; page<=pages; page++)); do
+              page_chars="$(pdftotext -f "$page" -l "$page" "$f" - 2>/dev/null | wc -m)"
+              if [ "$page_chars" -lt 80 ]; then low_text_pages=$((low_text_pages+1)); fi
+            done
+            printf '%s | pages=%s | chars=%s | pages_under_80_chars=%s\n' "$f" "$pages" "$chars" "$low_text_pages" >> extracted/inventory.txt
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: searchable-slide-text
+          path: extracted/
+          retention-days: 7
