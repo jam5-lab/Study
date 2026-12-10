@@ -271,7 +271,7 @@ async function translateQuizContent(root){
  await Promise.all(jobs);
 }
 function normalizeQuizQuestion(value){
- return String(value||"").toLowerCase().replace(/\\s+/g,"").replace(/[!?؟،؛:]/g,"");
+ return String(value||"").toLowerCase().replace(/\s+/g,"").replace(/[!?؟،؛:]/g,"");
 }
 function sampleQuizItems(list,count){
  const pool=[...list];
