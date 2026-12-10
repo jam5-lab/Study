@@ -1,0 +1,78 @@
+name: Audit StudyQuest video metadata
+on:
+  push:
+    branches: [audit/slide-source-text]
+    paths:
+      - '.github/workflows/audit-video-metadata.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install yt-dlp
+        run: python -m pip install --upgrade yt-dlp
+      - name: Read metadata only (no media downloads)
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+
+          urls = [u.strip() for u in Path("audit-video-urls.txt").read_text().splitlines() if u.strip()]
+          records = []
+          for number, url in enumerate(urls, 1):
+              cmd = [
+                  "yt-dlp", "--skip-download", "--no-playlist", "--no-warnings",
+                  "--socket-timeout", "15", "--retries", "1", "--extractor-retries", "1",
+                  "--dump-single-json", url
+              ]
+              try:
+                  result = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
+                  if result.returncode == 0 and result.stdout.strip():
+                      data = json.loads(result.stdout)
+                      records.append({
+                          "url": url,
+                          "id": data.get("id"),
+                          "title": data.get("title"),
+                          "channel": data.get("channel") or data.get("uploader"),
+                          "duration": data.get("duration"),
+                          "availability": data.get("availability"),
+                          "live_status": data.get("live_status"),
+                          "chapters": [
+                              {"start_time": c.get("start_time"), "title": c.get("title")}
+                              for c in (data.get("chapters") or [])
+                          ],
+                          "description": (data.get("description") or "")[:2500],
+                          "status": "ok"
+                      })
+                  else:
+                      records.append({"url": url, "status": "error", "error": (result.stderr or result.stdout)[-1200:]})
+              except Exception as exc:
+                  records.append({"url": url, "status": "error", "error": str(exc)})
+              print(f"[{number}/{len(urls)}] {records[-1].get('status')} {records[-1].get('id') or url}")
+          Path("video-audit.json").write_text(json.dumps(records, ensure_ascii=False, indent=2))
+          with Path("video-audit.txt").open("w") as f:
+              for r in records:
+                  f.write(f"URL: {r['url']}\nSTATUS: {r['status']}\n")
+                  if r["status"] == "ok":
+                      f.write(f"TITLE: {r.get('title')}\nCHANNEL: {r.get('channel')}\nDURATION: {r.get('duration')}\nAVAILABILITY: {r.get('availability')}\n")
+                      for c in r.get("chapters", []):
+                          f.write(f"CHAPTER {c['start_time']}: {c['title']}\n")
+                      f.write(f"DESCRIPTION: {r.get('description','')}\n")
+                  else:
+                      f.write(f"ERROR: {r.get('error')}\n")
+                  f.write("\n" + "-"*70 + "\n\n")
+          ok = sum(r["status"] == "ok" for r in records)
+          print(f"Metadata retrieved: {ok}/{len(records)}")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studyquest-video-metadata
+          path: |
+            video-audit.json
+            video-audit.txt
+          retention-days: 7
