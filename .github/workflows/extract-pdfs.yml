@@ -25,7 +25,7 @@ jobs:
           mkdir -p extracted
           : > extracted/inventory.txt
           shopt -s nullglob
-          files=(./*تجميعات*.pdf ./Object_Oriented_Programming_final.pdf)
+          files=(./*.pdf)
           for f in "${files[@]}"; do
             [ -f "$f" ] || continue
             base="$(basename "${f%.pdf}")"
