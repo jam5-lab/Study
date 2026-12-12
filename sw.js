@@ -1,5 +1,5 @@
-const CACHE_NAME = "studyquest-offline-v37";
-const LOCAL_FILES = ["./", "./index.html", "./manifest.webmanifest", "./final-bank-pr.js", "./final-bank-la.js", "./final-bank-mp.js", "./final-bank-ds.js", "./final-bank-os.js", "./final-bank-oop.js"];
+const CACHE_NAME = "studyquest-offline-v38";
+const LOCAL_FILES = ["./", "./index.html", "./manifest.webmanifest", "./assistant-bot.png", "./final-bank-pr.js", "./final-bank-la.js", "./final-bank-mp.js", "./final-bank-ds.js", "./final-bank-os.js", "./final-bank-oop.js"];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);

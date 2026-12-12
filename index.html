@@ -9,34 +9,998 @@
 <title>StudyQuest — خلّي المذاكرة إنجاز</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap');
-:root{--ink:#211d3b;--muted:#77738f;--paper:#fbf9ff;--purple:#7557f6;--purple2:#9d82ff;--pink:#ff78a8;--yellow:#ffd66e;--mint:#8de6ca;--blue:#8cc9ff;--line:#ece8f6;--white:#fff;--shadow:0 16px 45px rgba(49,35,99,.10)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.8 'IBM Plex Sans Arabic',Tahoma,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #a994ff;outline-offset:3px}
-.shell{max-width:1180px;margin:auto;padding:22px 24px 70px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:12px;font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;font-size:25px;letter-spacing:-.5px}.brand-mark{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#8b6dff,#5c43df);display:grid;place-items:center;color:white;font-size:23px;box-shadow:0 8px 20px #7557f64d}.brand small{display:block;font:500 10px 'IBM Plex Sans Arabic';color:var(--muted);letter-spacing:1.4px;margin-top:-7px}.top-actions{display:flex;align-items:center;gap:9px}.pill{border:1px solid var(--line);background:white;color:var(--ink);border-radius:14px;padding:9px 14px;font-size:13px;font-weight:700}.avatar{width:39px;height:39px;border-radius:14px;background:#ffe2ed;display:grid;place-items:center;font-size:20px}
-.hero{position:relative;overflow:hidden;border-radius:30px;padding:32px 34px;background:linear-gradient(112deg,#33266c 0%,#5e48c6 54%,#8668f4 100%);color:white;box-shadow:0 22px 50px #5b45b52b;display:grid;grid-template-columns:1.4fr .8fr;align-items:center;gap:20px}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}.hero:before{width:270px;height:270px;background:#ffffff0c;right:38%;top:-190px}.hero:after{width:220px;height:220px;border:1px solid #ffffff20;left:-80px;bottom:-150px}.eyebrow{font-size:12px;color:#e4dcff;font-weight:700;letter-spacing:.4px}.hero h1{font:800 clamp(27px,4vw,40px)/1.3 'Baloo Bhaijaan 2',sans-serif;margin:8px 0 5px}.hero p{margin:0;color:#e5e0ff;font-size:14px}.hero-art{justify-self:center;position:relative;width:190px;height:150px;display:grid;place-items:center}.book{width:116px;height:126px;background:linear-gradient(145deg,#ffe28a,#ffbd68);border-radius:14px 20px 20px 14px;transform:rotate(-9deg);box-shadow:12px 13px 0 #30226755;display:grid;place-items:center;color:#5a3d83;font-size:48px;border-right:8px solid #f7a85f}.spark{position:absolute;font-size:25px}.spark.one{top:2px;right:23px}.spark.two{bottom:5px;left:15px}.hero-stat{position:absolute;bottom:12px;right:14px;background:#ffffff20;border:1px solid #ffffff30;border-radius:13px;padding:6px 11px;font-size:11px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:17px 0 30px}.stat{background:white;border:1px solid var(--line);border-radius:19px;padding:15px 17px;display:flex;align-items:center;gap:12px;box-shadow:0 6px 18px #40316b08}.stat-ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:20px}.stat strong{display:block;font:800 23px 'Baloo Bhaijaan 2';line-height:1.2}.stat span:last-child{font-size:11px;color:var(--muted)}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:24px 0 14px}.section-head h2{font:800 23px 'Baloo Bhaijaan 2';margin:0}.section-head p{margin:0;color:var(--muted);font-size:12px}.search{width:min(290px,45vw);border:1px solid var(--line);background:white;border-radius:14px;padding:10px 14px;color:var(--ink)}
-.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.subject-card{--tone:#7557f6;--soft:#f0ebff;background:white;border:1px solid var(--line);border-radius:22px;padding:18px;position:relative;overflow:hidden;box-shadow:0 7px 22px #40316b08;transition:transform .2s,box-shadow .2s}.subject-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.subject-card:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:var(--soft);left:-42px;top:-44px;opacity:.9}.subject-top{display:flex;align-items:center;gap:13px;position:relative;z-index:1}.subject-icon{width:51px;height:51px;border-radius:17px;background:var(--soft);display:grid;place-items:center;font-size:27px}.subject-name{font-weight:800;font-size:16px}.subject-meta{font-size:11px;color:var(--muted)}.subject-date{margin-right:auto;text-align:left;font-size:10px;line-height:1.65;color:var(--tone);font-weight:700;flex-shrink:0}.subject-date strong,.subject-date span{display:block}.subject-date strong{font-size:11px;white-space:nowrap}.subject-date span{white-space:nowrap;opacity:.9}.subject-bottom{display:flex;align-items:center;gap:12px;margin-top:17px}.progress-track{height:8px;border-radius:9px;background:#f0edf6;overflow:hidden;flex:1}.progress-fill{height:100%;background:var(--tone);border-radius:9px;transition:width .35s}.progress-label{font-size:11px;font-weight:700;color:var(--tone)}.subject-open{margin-top:14px;width:100%;border:0;border-radius:12px;background:var(--soft);color:var(--tone);padding:9px;font-weight:800;font-size:12px}.empty{padding:30px;text-align:center;color:var(--muted);grid-column:1/-1;background:white;border-radius:18px}
-.footer{text-align:center;color:#a19cb2;font-size:11px;margin-top:35px}
-.view{animation:rise .25s ease}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.back{border:0;background:transparent;color:var(--purple);font-weight:800;padding:8px 0;margin-bottom:12px}.course-banner{border-radius:23px;padding:21px;background:linear-gradient(115deg,var(--tone),var(--tone2));color:white;display:flex;align-items:center;gap:15px;margin-bottom:16px}.course-banner .big{font-size:37px}.course-banner h2{font:800 22px 'Baloo Bhaijaan 2';margin:0}.course-banner p{margin:0;font-size:12px;color:#ffffffd9}.course-banner .scope-note{margin-top:5px;font-size:11px;color:#fff;opacity:.92;line-height:1.7}.topic-list{display:grid;gap:10px}.syllabus-unit{display:grid;gap:8px}.syllabus-unit-title{padding:11px 14px;border-radius:13px;background:#f0ebff;color:#5140a2;font-weight:800;font-size:13px;line-height:1.7}.syllabus-unit .topic-row{margin-right:12px;width:calc(100% - 12px)}.topic-row{background:white;border:1px solid var(--line);border-radius:17px;padding:14px 16px;display:flex;align-items:center;gap:12px;text-align:right;color:var(--ink);width:100%;transition:.18s}.topic-row:hover{border-color:#c8baff;transform:translateX(-2px)}.topic-number{width:34px;height:34px;flex:none;border-radius:12px;background:#f2efff;color:var(--purple);display:grid;place-items:center;font-weight:800;font-size:12px}.topic-title{font-weight:700;font-size:13px;flex:1}.topic-check{font-size:11px;color:#25a77b;font-weight:800}.topic-arrow{color:#aaa3be;font-size:20px}
-.lesson-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start}.lesson-card,.quiz-card,.side-card{background:white;border:1px solid var(--line);border-radius:21px;padding:20px;box-shadow:0 7px 22px #40316b07}.lesson-title{font:800 22px/1.5 'Baloo Bhaijaan 2';margin:0 0 12px}.lesson-points{padding-right:21px;margin:0}.lesson-points li{padding:5px 0;font-size:14px}.lesson-points code{direction:ltr;unicode-bidi:embed;background:#f1edff;color:#6046d2;border-radius:6px;padding:1px 5px;font-size:12px}.quiz-card{margin-top:15px}.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.quiz-head h3{font:800 19px 'Baloo Bhaijaan 2';margin:0}.quiz-tag{font-size:10px;background:#fff4d9;color:#956700;padding:5px 9px;border-radius:9px}.question{border-top:1px solid var(--line);padding:15px 0 7px}.question:first-of-type{margin-top:9px}.question-title{font-weight:700;font-size:13px;margin-bottom:8px}.question-en{display:block;direction:ltr;text-align:left;font-weight:800;font-size:14px;margin-bottom:3px}.question-ar{display:block;direction:rtl;text-align:right;color:var(--muted);font-size:12px;font-weight:500}.option{direction:ltr;text-align:left}.option{display:block;width:100%;text-align:right;border:1px solid #ece8f4;background:#fff;border-radius:11px;padding:9px 12px;margin:6px 0;font-size:12px;color:var(--ink)}.option:hover:not(:disabled){border-color:#b5a5ff;background:#faf8ff}.option.correct{background:#e6faf2;border-color:#55c99d;color:#167d59}.option.wrong{background:#fff0f2;border-color:#f28ca1;color:#b33d5b}.option:disabled{cursor:default}.result{font-weight:800;color:var(--purple);margin-top:10px}.lesson-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.primary{border:0;border-radius:13px;background:var(--purple);color:white;padding:10px 16px;font-weight:800}.secondary{border:1px solid var(--line);border-radius:13px;background:white;color:var(--ink);padding:10px 15px;font-weight:700}.side-card h3{font:800 16px 'Baloo Bhaijaan 2';margin:0 0 9px}.side-card p{font-size:12px;color:var(--muted);margin:0}.side-card+.side-card{margin-top:12px}.mini-track{height:8px;background:#f0edf6;border-radius:8px;overflow:hidden;margin:10px 0}.mini-track i{display:block;height:100%;background:var(--mint)}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#272044;color:white;padding:10px 17px;border-radius:13px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:760px){.shell{padding:15px 14px 45px}.topbar{margin-bottom:17px}.hero{padding:24px 20px;grid-template-columns:1fr .55fr;border-radius:23px}.hero-art{transform:scale(.8);margin-inline:-15px}.hero h1{font-size:28px}.stats{gap:8px;margin:12px 0 24px}.stat{padding:11px 9px;gap:7px;border-radius:15px}.stat-ico{width:34px;height:34px;font-size:16px}.stat strong{font-size:19px}.stat span:last-child{font-size:9px}.subject-grid{grid-template-columns:1fr}.section-head{align-items:center}.section-head h2{font-size:21px}.lesson-layout{grid-template-columns:1fr}.lesson-layout aside{display:grid;grid-template-columns:1fr 1fr;gap:10px}.side-card+.side-card{margin:0}.lesson-card,.quiz-card{padding:16px}.brand{font-size:22px}}
-@media(max-width:390px){.hero-art{display:none}.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.stat{display:block;text-align:center}.stat-ico{margin:0 auto 5px}.top-actions .pill{padding:8px}.search{width:42vw}}
+
+:root {
+  --ink: #211d3b;
+  --muted: #77738f;
+  --paper: #fbf9ff;
+  --purple: #7557f6;
+  --purple2: #9d82ff;
+  --pink: #ff78a8;
+  --yellow: #ffd66e;
+  --mint: #8de6ca;
+  --blue: #8cc9ff;
+  --line: #ece8f6;
+  --white: #ffffff;
+  --shadow: 0 16px 45px rgba(49, 35, 99, .10);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.8 'IBM Plex Sans Arabic', Tahoma, sans-serif;
+  min-height: 100vh;
+}
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid #a994ff;
+  outline-offset: 2px;
+}
+
+/* Layout Shell & Topbar */
+.shell { max-width: 1180px; margin: auto; padding: 22px 24px 86px; }
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Baloo Bhaijaan 2', sans-serif;
+  font-weight: 800;
+  font-size: 25px;
+  letter-spacing: -.5px;
+  cursor: pointer;
+}
+.brand-mark {
+  width: 43px;
+  height: 43px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #8b6dff, #5c43df);
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 23px;
+  box-shadow: 0 8px 20px #7557f64d;
+}
+.brand small {
+  display: block;
+  font: 500 10px 'IBM Plex Sans Arabic';
+  color: var(--muted);
+  letter-spacing: 1.4px;
+  margin-top: -7px;
+}
+.top-actions { display: flex; align-items: center; gap: 9px; }
+.pill {
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.avatar {
+  width: 39px;
+  height: 39px;
+  border-radius: 14px;
+  background: #ffe2ed;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+/* Hero & Stats */
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 30px;
+  padding: 32px 34px;
+  background: linear-gradient(112deg, #33266c 0%, #5e48c6 54%, #8668f4 100%);
+  color: white;
+  box-shadow: 0 22px 50px #5b45b52b;
+  display: grid;
+  grid-template-columns: 1.4fr .8fr;
+  align-items: center;
+  gap: 20px;
+}
+.hero:before, .hero:after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero:before { width: 270px; height: 270px; background: #ffffff0c; right: 38%; top: -190px; }
+.hero:after { width: 220px; height: 220px; border: 1px solid #ffffff20; left: -80px; bottom: -150px; }
+.eyebrow { font-size: 12px; color: #e4dcff; font-weight: 700; letter-spacing: .4px; }
+.hero h1 { font: 800 clamp(27px, 4vw, 40px)/1.3 'Baloo Bhaijaan 2', sans-serif; margin: 8px 0 5px; }
+.hero p { margin: 0; color: #e5e0ff; font-size: 14px; }
+.hero-art {
+  justify-self: center;
+  position: relative;
+  width: 190px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+}
+.book {
+  width: 116px;
+  height: 126px;
+  background: linear-gradient(145deg, #ffe28a, #ffbd68);
+  border-radius: 14px 20px 20px 14px;
+  transform: rotate(-9deg);
+  box-shadow: 12px 13px 0 #30226755;
+  display: grid;
+  place-items: center;
+  color: #5a3d83;
+  font-size: 48px;
+  border-right: 8px solid #f7a85f;
+}
+.spark { position: absolute; font-size: 25px; }
+.spark.one { top: 2px; right: 23px; }
+.spark.two { bottom: 5px; left: 15px; }
+.hero-stat {
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  background: #ffffff20;
+  border: 1px solid #ffffff30;
+  border-radius: 13px;
+  padding: 6px 11px;
+  font-size: 11px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  margin: 17px 0 26px;
+}
+.stat {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  padding: 15px 17px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 6px 18px #40316b08;
+}
+.stat-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+.stat strong { display: block; font: 800 23px 'Baloo Bhaijaan 2'; line-height: 1.2; }
+.stat span:last-child { font-size: 11px; color: var(--muted); }
+
+/* Section Head, Filter Tabs & Global Search */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 22px 0 14px;
+}
+.section-head h2 { font: 800 23px 'Baloo Bhaijaan 2'; margin: 0; }
+.section-head p { margin: 0; color: var(--muted); font-size: 12px; }
+.controls-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.filter-tabs {
+  display: inline-flex;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 3px;
+  gap: 3px;
+}
+.filter-tab {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 11px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .18s;
+}
+.filter-tab.active {
+  background: var(--purple);
+  color: white;
+}
+.search {
+  width: min(290px, 55vw);
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 14px;
+  padding: 9px 14px;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.topic-search-hits {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.hit-card {
+  border: 1px solid #e3dcff;
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 11px 14px;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: .16s;
+}
+.hit-card:hover {
+  border-color: var(--purple);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(117, 87, 246, .08);
+}
+.hit-sub { font-size: 11px; font-weight: 700; color: var(--purple); }
+.hit-title { font-size: 13px; font-weight: 700; color: var(--ink); }
+
+/* Subject Cards */
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+.subject-card {
+  --tone: #7557f6;
+  --soft: #f0ebff;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 7px 22px #40316b08;
+  transition: transform .2s, box-shadow .2s;
+}
+.subject-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.subject-card:after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--soft);
+  left: -42px;
+  top: -44px;
+  opacity: .9;
+}
+.subject-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  position: relative;
+  z-index: 1;
+}
+.subject-icon {
+  width: 51px;
+  height: 51px;
+  border-radius: 17px;
+  background: var(--soft);
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+  flex-shrink: 0;
+}
+.subject-name { font-weight: 800; font-size: 16px; }
+.subject-meta { font-size: 11px; color: var(--muted); }
+.subject-date {
+  margin-right: auto;
+  text-align: left;
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--tone);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.subject-date strong, .subject-date span { display: block; }
+.subject-date strong { font-size: 11px; white-space: nowrap; }
+.subject-date span { white-space: nowrap; opacity: .9; }
+.countdown-badge {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--soft);
+  color: var(--tone);
+  font-size: 10px;
+  font-weight: 800;
+}
+.countdown-badge.urgent {
+  background: #fff0f2;
+  color: #c22e50;
+}
+.subject-bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 17px;
+}
+.progress-track {
+  height: 8px;
+  border-radius: 9px;
+  background: #f0edf6;
+  overflow: hidden;
+  flex: 1;
+}
+.progress-fill { height: 100%; background: var(--tone); border-radius: 9px; transition: width .35s; }
+.progress-label { font-size: 11px; font-weight: 700; color: var(--tone); }
+.subject-open {
+  margin-top: 14px;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--tone);
+  padding: 9px;
+  font-weight: 800;
+  font-size: 12px;
+}
+.empty {
+  padding: 30px;
+  text-align: center;
+  color: var(--muted);
+  grid-column: 1/-1;
+  background: white;
+  border-radius: 18px;
+}
+.footer { text-align: center; color: #a19cb2; font-size: 11px; margin-top: 38px; }
+
+/* Course & Lesson Views */
+.view { animation: rise .25s ease; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.back {
+  border: 0;
+  background: transparent;
+  color: var(--purple);
+  font-weight: 800;
+  padding: 8px 0;
+  margin-bottom: 12px;
+}
+.course-banner {
+  border-radius: 23px;
+  padding: 21px;
+  background: linear-gradient(115deg, var(--tone), var(--tone2));
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 16px;
+}
+.course-banner .big { font-size: 37px; }
+.course-banner h2 { font: 800 22px 'Baloo Bhaijaan 2'; margin: 0; }
+.course-banner p { margin: 0; font-size: 12px; color: #ffffffd9; }
+.course-banner .scope-note { margin-top: 5px; font-size: 11px; color: #fff; opacity: .92; line-height: 1.7; }
+
+.topic-list { display: grid; gap: 10px; }
+.syllabus-unit { display: grid; gap: 8px; }
+.syllabus-unit-title {
+  padding: 11px 14px;
+  border-radius: 13px;
+  background: #f0ebff;
+  color: #5140a2;
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.syllabus-unit .topic-row { margin-right: 12px; width: calc(100% - 12px); }
+.topic-row {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: right;
+  color: var(--ink);
+  width: 100%;
+  transition: .18s;
+}
+.topic-row:hover { border-color: #c8baff; transform: translateX(-2px); }
+.topic-number {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 12px;
+  background: #f2efff;
+  color: var(--purple);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 12px;
+}
+.topic-title { font-weight: 700; font-size: 13px; flex: 1; }
+.topic-check { font-size: 11px; color: #25a77b; font-weight: 800; }
+.topic-arrow { color: #aaa3be; font-size: 20px; }
+
+.lesson-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 16px;
+  align-items: start;
+}
+.lesson-card, .quiz-card, .side-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 21px;
+  padding: 20px;
+  box-shadow: 0 7px 22px #40316b07;
+}
+.lesson-title { font: 800 22px/1.5 'Baloo Bhaijaan 2'; margin: 0 0 12px; }
+.lesson-points { padding-right: 21px; margin: 0; }
+.lesson-points li { padding: 5px 0; font-size: 14px; }
+.lesson-points code {
+  direction: ltr;
+  unicode-bidi: embed;
+  background: #f1edff;
+  color: #6046d2;
+  border-radius: 6px;
+  padding: 1px 5px;
+  font-size: 12px;
+}
+.lesson-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.quiz-card { margin-top: 15px; }
+.quiz-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.quiz-head h3 { font: 800 19px 'Baloo Bhaijaan 2'; margin: 0; }
+.quiz-tag {
+  font-size: 10px;
+  background: #fff4d9;
+  color: #956700;
+  padding: 5px 9px;
+  border-radius: 9px;
+}
+.question { border-top: 1px solid var(--line); padding: 15px 0 7px; }
+.question:first-of-type { margin-top: 9px; }
+.question-title { font-weight: 700; font-size: 13px; margin-bottom: 8px; }
+.question-en { display: block; direction: ltr; text-align: left; font-weight: 800; font-size: 14px; margin-bottom: 3px; }
+.question-ar { display: block; direction: rtl; text-align: right; color: var(--muted); font-size: 12px; font-weight: 500; }
+.option {
+  display: block;
+  width: 100%;
+  direction: ltr;
+  text-align: left;
+  border: 1px solid #ece8f4;
+  background: #fff;
+  border-radius: 11px;
+  padding: 9px 12px;
+  margin: 6px 0;
+  font-size: 12px;
+  color: var(--ink);
+}
+.option:hover:not(:disabled) { border-color: #b5a5ff; background: #faf8ff; }
+.option.correct { background: #e6faf2; border-color: #55c99d; color: #167d59; }
+.option.wrong { background: #fff0f2; border-color: #f28ca1; color: #b33d5b; }
+.option:disabled { cursor: default; }
+.result { font-weight: 800; color: var(--purple); margin-top: 10px; }
+.lesson-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+.primary {
+  border: 0;
+  border-radius: 13px;
+  background: var(--purple);
+  color: white;
+  padding: 10px 16px;
+  font-weight: 800;
+}
+.secondary {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: white;
+  color: var(--ink);
+  padding: 10px 15px;
+  font-weight: 700;
+}
+.side-card h3 { font: 800 16px 'Baloo Bhaijaan 2'; margin: 0 0 9px; }
+.side-card p { font-size: 12px; color: var(--muted); margin: 0; }
+.side-card + .side-card { margin-top: 12px; }
+.mini-track { height: 8px; background: #f0edf6; border-radius: 8px; overflow: hidden; margin: 10px 0; }
+.mini-track i { display: block; height: 100%; background: var(--mint); }
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  background: #272044;
+  color: white;
+  padding: 10px 17px;
+  border-radius: 13px;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: .25s;
+  z-index: 60;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* Bilingual learning aids and lesson resources */
-.resource-panel{margin-top:16px;padding:15px;border:1px solid var(--line);border-radius:16px;background:#fcfbff}.resource-panel h3{font:800 15px 'Baloo Bhaijaan 2';margin:0 0 8px}.en-sub{display:block;font:600 10px/1.5 Arial,sans-serif;color:var(--muted);direction:ltr;text-align:right;letter-spacing:.2px}.term-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.term-chip{direction:ltr;unicode-bidi:embed;background:#f0ebff;color:#5d46c4;border:1px solid #e4dcff;border-radius:9px;padding:4px 8px;font:600 11px Arial,sans-serif}.video-link{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:9px 12px;border-radius:11px;background:#fff0f2;color:#b72e4e;text-decoration:none;font-weight:800;font-size:12px}.video-link:hover{background:#ffe1e8}.quiz-origin{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:3px}.essay-label{display:inline-block;margin:8px 0 4px;padding:3px 9px;border-radius:8px;background:#fff3d7;color:#805b16;font-size:10px;font-weight:800}.essay-answer{display:block;width:100%;min-height:100px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;color:var(--ink);font:inherit;font-size:12px;direction:auto}.essay-key{margin:8px 0;color:var(--purple);font-size:12px}.essay-key summary{cursor:pointer;font-weight:700}.essay-key p{margin:6px 0;padding:10px;background:#f6f2ff;border-radius:10px;color:var(--ink);font-size:12px;direction:ltr;text-align:left}.quiz-intro{font-size:11px;color:var(--muted);margin:5px 0 0}
+.resource-panel {
+  margin-top: 16px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fcfbff;
+}
+.resource-panel h3 { font: 800 15px 'Baloo Bhaijaan 2'; margin: 0 0 8px; }
+.en-sub {
+  display: block;
+  font: 600 10px/1.5 Arial, sans-serif;
+  color: var(--muted);
+  direction: ltr;
+  text-align: right;
+  letter-spacing: .2px;
+}
+.term-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+.term-chip {
+  direction: ltr;
+  unicode-bidi: embed;
+  background: #f0ebff;
+  color: #5d46c4;
+  border: 1px solid #e4dcff;
+  border-radius: 9px;
+  padding: 4px 8px;
+  font: 600 11px Arial, sans-serif;
+}
+.video-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  margin-left: 6px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: #fff0f2;
+  color: #b72e4e;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 12px;
+}
+.video-link:hover { background: #ffe1e8; }
+.quiz-origin { display: block; color: var(--muted); font-size: 10px; font-weight: 500; margin-top: 3px; }
+.essay-label {
+  display: inline-block;
+  margin: 8px 0 4px;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: #fff3d7;
+  color: #805b16;
+  font-size: 10px;
+  font-weight: 800;
+}
+.essay-answer {
+  display: block;
+  width: 100%;
+  min-height: 100px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  direction: auto;
+}
+.essay-key { margin: 8px 0; color: var(--purple); font-size: 12px; }
+.essay-key summary { cursor: pointer; font-weight: 700; }
+.essay-key p {
+  margin: 6px 0;
+  padding: 10px;
+  background: #f6f2ff;
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 12px;
+  direction: ltr;
+  text-align: left;
+}
+.quiz-intro { font-size: 11px; color: var(--muted); margin: 5px 0 0; }
+
+/* =====================================================
+   Side Digital Assistant Widget (Lavender Robot Companion)
+   ===================================================== */
+@keyframes botFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes botPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(157, 130, 255, .55); }
+  70% { box-shadow: 0 0 0 12px rgba(157, 130, 255, 0); }
+}
+
+.bot-dock {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.bot-bubble-tip {
+  background: white;
+  border: 1px solid #e4dcff;
+  color: var(--ink);
+  padding: 7px 12px;
+  border-radius: 14px 14px 14px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 10px 26px rgba(68, 49, 133, .14);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 220px;
+  animation: rise .3s ease;
+}
+.bot-bubble-tip button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 0 2px;
+  line-height: 1;
+}
+
+.bot-launcher {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  transition: transform .2s ease;
+  animation: botFloat 3.4s ease-in-out infinite;
+}
+.bot-launcher:hover { transform: scale(1.07); }
+.bot-launcher::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(162, 138, 255, .36) 0%, rgba(162, 138, 255, 0) 70%);
+  animation: botPulse 2.8s infinite;
+  pointer-events: none;
+}
+.bot-launcher img {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(72, 50, 145, .28));
+  pointer-events: none;
+}
+.bot-status-dot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #6ee7b7;
+  border: 2px solid white;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2);
+}
+
+.bot-drawer {
+  position: fixed;
+  left: 18px;
+  bottom: 112px;
+  width: min(355px, calc(100vw - 36px));
+  max-height: min(540px, calc(100vh - 140px));
+  background: rgba(255, 255, 255, .97);
+  backdrop-filter: blur(14px);
+  border: 1px solid #e4dcff;
+  border-radius: 24px;
+  box-shadow: 0 22px 60px rgba(49, 35, 99, .22);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 55;
+}
+.bot-drawer.open {
+  display: flex;
+  animation: rise .22s ease;
+}
+
+.bot-head {
+  background: linear-gradient(125deg, #4b399e 0%, #7557f6 55%, #a78bfa 100%);
+  color: white;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bot-head-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .18);
+  border: 1px solid rgba(255, 255, 255, .28);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.bot-head-avatar img { width: 42px; height: 42px; object-fit: contain; }
+.bot-head-info { flex: 1; min-width: 0; }
+.bot-head-info strong { display: block; font-family: 'Baloo Bhaijaan 2', sans-serif; font-size: 16px; line-height: 1.2; }
+.bot-head-info span { display: block; font-size: 11px; color: #ede8ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bot-close {
+  border: 0;
+  background: rgba(255, 255, 255, .18);
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  font-size: 15px;
+  display: grid;
+  place-items: center;
+}
+
+.bot-timer-bar {
+  background: #f6f2ff;
+  border-bottom: 1px solid #ece6ff;
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+}
+.bot-timer-readout {
+  font-family: 'Baloo Bhaijaan 2', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  color: #543bc9;
+  direction: ltr;
+}
+.bot-timer-btns { display: flex; gap: 5px; }
+.bot-timer-btns button {
+  border: 1px solid #dfd6ff;
+  background: white;
+  color: #543bc9;
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.bot-timer-btns button.active {
+  background: var(--purple);
+  color: white;
+  border-color: var(--purple);
+}
+
+.bot-chips {
+  padding: 8px 10px 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  background: #fcfbff;
+}
+.bot-chip {
+  border: 1px solid #e4dcff;
+  background: white;
+  color: #563ec7;
+  border-radius: 99px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  transition: .15s;
+}
+.bot-chip:hover { background: #f2edff; }
+
+.bot-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  background: #fbf9ff;
+}
+.bot-msg {
+  max-width: 90%;
+  padding: 9px 12px;
+  border-radius: 15px;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+.bot-msg.bot {
+  align-self: flex-start;
+  background: white;
+  border: 1px solid #ebe5ff;
+  color: var(--ink);
+  border-bottom-right-radius: 4px;
+}
+.bot-msg.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #6d50ef, #8c6fff);
+  color: white;
+  border-bottom-left-radius: 4px;
+}
+.bot-link-btn {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 7px 10px;
+  border: 1px solid #e3dbff;
+  background: #f7f4ff;
+  color: #4f38b8;
+  border-radius: 10px;
+  text-align: right;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.bot-link-btn:hover { background: #ece5ff; }
+
+.bot-mini-quiz-opt {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 6px 9px;
+  border: 1px solid #e6e1f7;
+  background: #fcfbff;
+  border-radius: 9px;
+  text-align: right;
+  font-size: 11.5px;
+  color: var(--ink);
+}
+.bot-mini-quiz-opt.ok { background: #e6faf2; border-color: #55c99d; color: #167d59; }
+.bot-mini-quiz-opt.no { background: #fff0f2; border-color: #f28ca1; color: #b33d5b; }
+
+.bot-form {
+  display: flex;
+  gap: 7px;
+  padding: 9px 10px;
+  border-top: 1px solid var(--line);
+  background: white;
+}
+.bot-form input {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 11px;
+  font-size: 12.5px;
+  background: #faf8ff;
+  color: var(--ink);
+}
+.bot-form button {
+  border: 0;
+  border-radius: 12px;
+  background: var(--purple);
+  color: white;
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+@media (max-width: 760px) {
+  .shell { padding: 15px 14px 90px; }
+  .topbar { margin-bottom: 17px; }
+  .hero { padding: 24px 20px; grid-template-columns: 1fr .55fr; border-radius: 23px; }
+  .hero-art { transform: scale(.8); margin-inline: -15px; }
+  .hero h1 { font-size: 28px; }
+  .stats { gap: 8px; margin: 12px 0 22px; }
+  .stat { padding: 11px 9px; gap: 7px; border-radius: 15px; }
+  .stat-ico { width: 34px; height: 34px; font-size: 16px; }
+  .stat strong { font-size: 19px; }
+  .stat span:last-child { font-size: 9px; }
+  .subject-grid { grid-template-columns: 1fr; }
+  .section-head { align-items: stretch; }
+  .section-head h2 { font-size: 21px; }
+  .search { width: 100%; }
+  .lesson-layout { grid-template-columns: 1fr; }
+  .lesson-layout aside { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .side-card + .side-card { margin: 0; }
+  .lesson-card, .quiz-card { padding: 16px; }
+  .brand { font-size: 22px; }
+  .bot-launcher { width: 72px; height: 72px; }
+  .bot-launcher img { width: 72px; height: 72px; }
+  .bot-drawer { bottom: 98px; }
+}
+@media (max-width: 390px) {
+  .hero-art { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(3, 1fr); }
+  .stat { display: block; text-align: center; }
+  .stat-ico { margin: 0 auto 5px; }
+  .top-actions .pill { padding: 7px 10px; font-size: 11px; }
+}
 </style>
 </head>
 <body>
 <div class="shell">
-<header class="topbar">
-  <div class="brand"><div class="brand-mark">✦</div><div>StudyQuest<small>YOUR STUDY SPACE</small></div></div>
-  <div class="top-actions"><div class="pill" id="dateLabel">رحلة مذاكرة ممتعة</div><div class="avatar">🌷</div></div>
-</header>
-<main id="app" class="view"></main>
-<footer class="footer">StudyQuest · خطوة صغيرة اليوم، إنجاز كبير بكرة ✦</footer>
+  <header class="topbar">
+    <div class="brand" onclick="home()">
+      <div class="brand-mark">✦</div>
+      <div>StudyQuest<small>YOUR STUDY SPACE</small></div>
+    </div>
+    <div class="top-actions">
+      <div class="pill" id="dateLabel">رحلة مذاكرة ممتعة</div>
+      <div class="avatar">🌷</div>
+    </div>
+  </header>
+  <main id="app" class="view"></main>
+  <footer class="footer">StudyQuest · خطوة صغيرة اليوم، إنجاز كبير بكرة ✦</footer>
 </div>
+
+<!-- Side Digital Assistant -->
+<div class="bot-dock" id="botDock">
+  <div class="bot-bubble-tip" id="botTip">
+    <span>جاهزة نذاكر سوا؟ ✨</span>
+    <button type="button" aria-label="إغلاق التلميح" onclick="dismissBotTip(event)">✕</button>
+  </div>
+  <button type="button" class="bot-launcher" id="botLauncher" aria-label="فتح المساعد الرقمي" onclick="toggleBotDrawer()">
+    <img src="./assistant-bot.png" alt="المساعد الرقمي">
+    <span class="bot-status-dot"></span>
+  </button>
+</div>
+
+<aside class="bot-drawer" id="botDrawer" aria-label="رفيق المذاكرة">
+  <div class="bot-head">
+    <div class="bot-head-avatar"><img src="./assistant-bot.png" alt="رفيق المذاكرة"></div>
+    <div class="bot-head-info">
+      <strong>رفيق المذاكرة ✨</strong>
+      <span id="botContextLabel">مساعدك الصغير للملخصات والاختبارات</span>
+    </div>
+    <button type="button" class="bot-close" aria-label="إغلاق المساعد" onclick="toggleBotDrawer(false)">✕</button>
+  </div>
+  <div class="bot-timer-bar">
+    <span>⏱️ مؤقت تركيز</span>
+    <span class="bot-timer-readout" id="botTimerReadout">25:00</span>
+    <div class="bot-timer-btns">
+      <button type="button" id="botTimerToggle" onclick="toggleStudyTimer()">ابدئي</button>
+      <button type="button" onclick="resetStudyTimer()">إعادة</button>
+    </div>
+  </div>
+  <div class="bot-chips">
+    <button type="button" class="bot-chip" onclick="botQuickAction('exams')">📅 أقرب الاختبارات</button>
+    <button type="button" class="bot-chip" onclick="botQuickAction('quiz')">⚡ كويز سريع</button>
+    <button type="button" class="bot-chip" onclick="botQuickAction('progress')">📊 تقدمي</button>
+    <button type="button" class="bot-chip" onclick="botQuickAction('tip')">💡 نصيحة</button>
+  </div>
+  <div class="bot-messages" id="botMessages"></div>
+  <form class="bot-form" onsubmit="handleBotSubmit(event)">
+    <input type="text" id="botInput" placeholder="ابحثي عن مفهوم أو اسأليني..." autocomplete="off">
+    <button type="submit">إرسال</button>
+  </form>
+</aside>
+
 <div class="toast" id="toast"></div>
+
 <script src="./final-bank-pr.js"></script>
 <script src="./final-bank-la.js"></script>
 <script src="./final-bank-mp.js"></script>
@@ -168,19 +1132,19 @@ const VIDEO_LINKS = {
     6: { title: "#01 – Time and Space Complexity (Big-O) | Adel Nasim", url: "https://www.youtube.com/watch?v=sHhVsGQz9MI" }
   }
 };
-let P={};try{P=JSON.parse(localStorage.getItem("studyquest-progress")||localStorage.getItem("p")||"{}")}catch(e){}
+
+let P={};
+try{P=JSON.parse(localStorage.getItem("studyquest-progress")||localStorage.getItem("p")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("studyquest-progress",JSON.stringify(P));localStorage.setItem("p",JSON.stringify(P))}catch(e){}};
 try {
   if (!localStorage.getItem("studyquest-ds-array-pointer-removed-v2")) {
     const wasV1 = !!localStorage.getItem("studyquest-ds-array-pointer-removed-v1");
     if (wasV1) {
-      // إذا فُتحت النسخة السابقة بالفعل، انقل ما تبقى من ds2..ds8 إلى الفهارس الجديدة.
       for (let oldIndex = 8; oldIndex >= 2; oldIndex--) {
         if (P["ds" + oldIndex]) P["ds" + (oldIndex - 2)] = true;
         delete P["ds" + oldIndex];
       }
     } else {
-      // الترحيل الصحيح للمستخدمين الذين لم يفتحوا النسخة السابقة بعد.
       delete P.ds0;
       delete P.ds1;
       for (let oldIndex = 10; oldIndex >= 2; oldIndex--) {
@@ -192,108 +1156,207 @@ try {
     localStorage.setItem("studyquest-ds-array-pointer-removed-v2", "1");
   }
 } catch (e) {}
-const app=document.getElementById("app");
-const palette=[["#7557f6","#a28aff","#f0ebff"],["#ed729c","#ff9db9","#fff0f5"],["#269b88","#62cdb5","#e5f8f2"],["#df9941","#ffc66c","#fff5df"],["#4289c9","#82bfff","#eaf5ff"],["#8662c9","#b99be9","#f2edff"]];
-let activeSubject=0,activeTopic=0;
-function completed(s){return s.T.filter((_,i)=>P[s.id+i]).length}
-function totalTopics(){return S.reduce((n,s)=>n+s.T.length,0)}
-function totalDone(){return S.reduce((n,s)=>n+completed(s),0)}
-function showToast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1900)}
-function progress(s){return s.T.length?Math.round(completed(s)/s.T.length*100):0}
-function examDetails(s){if(!s.d)return "";const d=new Date(s.d[0],s.d[1],s.d[2]);const date=d.toLocaleDateString("ar-SA-u-ca-gregory",{weekday:"long",day:"numeric",month:"long",year:"numeric"});const fmt=h=>{const hour=h%12||12;return hour+":"+(s.d[4]===0?"00":String(s.d[4]).padStart(2,"0"))+(h<12?" ص":" ظ")};const endHour=(s.d[3]+2)%24;return '<strong>'+date+'</strong><span>'+fmt(s.d[3])+' – '+fmt(endHour)+'</span>'}
-function home(){
- const done=totalDone(),all=totalTopics(),percent=all?Math.round(done/all*100):0;
- app.innerHTML='<section class="hero"><div><div class="eyebrow">✦ مساحة صغيرة لإنجازات كبيرة</div><h1>جاهزة تصنعين<br>إنجازك اليوم؟</h1><p>اختاري مادتك، راجعي ملخصك، واختبري فهمك خطوة بخطوة.</p></div><div class="hero-art"><span class="spark one">✦</span><div class="book">✎</div><span class="spark two">✧</span></div><div class="hero-stat">رحلتك مستمرة · '+percent+'% مكتمل</div></section>'+
- '<section class="stats"><div class="stat"><div class="stat-ico" style="background:#f0ebff">📚</div><div><strong>'+S.length+'</strong><span>مواد دراسية</span></div></div><div class="stat"><div class="stat-ico" style="background:#e5f8f2">✓</div><div><strong>'+done+'/'+all+'</strong><span>موضوع مكتمل</span></div></div><div class="stat"><div class="stat-ico" style="background:#fff2d9">⚡</div><div><strong>'+percent+'%</strong><span>نسبة الإنجاز</span></div></div></section>'+
- '<div class="section-head"><div><h2>اختاري وجهتك</h2><p>كل مادة فيها ملخصات واختبارات قصيرة</p></div><input class="search" id="search" placeholder="⌕ ابحثي عن مادة..." aria-label="ابحثي عن مادة"></div>'+
- '<section class="subject-grid" id="subjectGrid">'+S.map((s,i)=>{const c=palette[i%palette.length];return '<article class="subject-card" style="--tone:'+c[0]+';--tone2:'+c[1]+';--soft:'+c[2]+'"><div class="subject-top"><div class="subject-icon">'+s.ic+'</div><div><div class="subject-name">'+s.n+'</div><div class="subject-meta">'+s.T.length+' موضوع · '+completed(s)+' مكتمل</div></div><div class="subject-date">'+examDetails(s)+'</div></div><div class="subject-bottom"><div class="progress-track"><div class="progress-fill" style="width:'+progress(s)+'%"></div></div><span class="progress-label">'+progress(s)+'%</span></div><button class="subject-open" onclick="openSubject('+i+')">ابدئي المذاكرة ←</button></article>'}).join("")+'</section>';
- const search=document.getElementById("search");
- search.addEventListener("input",()=>{const q=search.value.trim().toLowerCase();document.querySelectorAll(".subject-card").forEach((el,i)=>el.style.display=S[i].n.toLowerCase().includes(q)?"":"none")});
+
+const app = document.getElementById("app");
+const palette = [["#7557f6","#a28aff","#f0ebff"],["#ed729c","#ff9db9","#fff0f5"],["#269b88","#62cdb5","#e5f8f2"],["#df9941","#ffc66c","#fff5df"],["#4289c9","#82bfff","#eaf5ff"],["#8662c9","#b99be9","#f2edff"]];
+let activeSubject = 0, activeTopic = 0, currentFilter = "all";
+
+function completed(s) { return s.T.filter((_, i) => P[s.id + i]).length; }
+function totalTopics() { return S.reduce((n, s) => n + s.T.length, 0); }
+function totalDone() { return S.reduce((n, s) => n + completed(s), 0); }
+function progress(s) { return s.T.length ? Math.round(completed(s) / s.T.length * 100) : 0; }
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 1900);
+}
+
+function daysUntilExam(s) {
+  if (!s.d) return 999;
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const examDay = new Date(s.d[0], s.d[1], s.d[2]);
+  return Math.round((examDay - today) / 86400000);
+}
+
+function countdownText(days) {
+  if (days < 0) return "انتهى الاختبار";
+  if (days === 0) return "اليوم الاختبار!";
+  if (days === 1) return "غداً!";
+  if (days === 2) return "بعد يومين";
+  if (days <= 10) return "باقي " + days + " أيام";
+  return "باقي " + days + " يومًا";
+}
+
+function updateTopExamPill() {
+  const upcoming = S.map((s, idx) => ({ s, idx, days: daysUntilExam(s) }))
+    .filter(x => x.days >= 0)
+    .sort((a, b) => a.days - b.days)[0];
+  const pill = document.getElementById("dateLabel");
+  if (pill && upcoming) {
+    pill.textContent = "أقرب اختبار: " + upcoming.s.n + " (" + countdownText(upcoming.days) + ")";
+  }
+}
+
+function examDetails(s) {
+  if (!s.d) return "";
+  const d = new Date(s.d[0], s.d[1], s.d[2]);
+  const date = d.toLocaleDateString("ar-SA-u-ca-gregory", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const fmt = h => {
+    const hour = h % 12 || 12;
+    return hour + ":" + (s.d[4] === 0 ? "00" : String(s.d[4]).padStart(2, "0")) + (h < 12 ? " ص" : " ظ");
+  };
+  const endHour = (s.d[3] + 2) % 24;
+  const days = daysUntilExam(s);
+  const badge = days >= 0 ? '<span class="countdown-badge ' + (days <= 5 ? "urgent" : "") + '">' + countdownText(days) + '</span>' : "";
+  return '<strong>' + date + '</strong><span>' + fmt(s.d[3]) + ' – ' + fmt(endHour) + '</span>' + badge;
+}
+
+function setFilter(mode) {
+  currentFilter = mode;
+  home();
+}
+
+function renderSubjectCards(orderIndices) {
+  return orderIndices.map(i => {
+    const s = S[i], c = palette[i % palette.length];
+    return '<article class="subject-card" data-idx="' + i + '" style="--tone:' + c[0] + ';--tone2:' + c[1] + ';--soft:' + c[2] + '"><div class="subject-top"><div class="subject-icon">' + s.ic + '</div><div><div class="subject-name">' + s.n + '</div><div class="subject-meta">' + s.T.length + ' موضوع · ' + completed(s) + ' مكتمل</div></div><div class="subject-date">' + examDetails(s) + '</div></div><div class="subject-bottom"><div class="progress-track"><div class="progress-fill" style="width:' + progress(s) + '%"></div></div><span class="progress-label">' + progress(s) + '%</span></div><button class="subject-open" onclick="openSubject(' + i + ')">ابدئي المذاكرة ←</button></article>';
+  }).join("");
+}
+
+function home() {
+  updateTopExamPill();
+  updateBotContext("مساعدك الصغير للملخصات والاختبارات");
+  const done = totalDone(), all = totalTopics(), percent = all ? Math.round(done / all * 100) : 0;
+  let order = S.map((_, i) => i);
+  if (currentFilter === "soon") {
+    order.sort((a, b) => daysUntilExam(S[a]) - daysUntilExam(S[b]));
+  } else if (currentFilter === "todo") {
+    order.sort((a, b) => progress(S[a]) - progress(S[b]));
+  }
+  app.innerHTML =
+    '<section class="hero"><div><div class="eyebrow">✦ مساحة صغيرة لإنجازات كبيرة</div><h1>جاهزة تصنعين<br>إنجازك اليوم؟</h1><p>اختاري مادتك، راجعي ملخصك، واختبري فهمك خطوة بخطوة.</p></div><div class="hero-art"><span class="spark one">✦</span><div class="book">✎</div><span class="spark two">✧</span></div><div class="hero-stat">رحلتك مستمرة · ' + percent + '% مكتمل</div></section>' +
+    '<section class="stats"><div class="stat"><div class="stat-ico" style="background:#f0ebff">📚</div><div><strong>' + S.length + '</strong><span>مواد دراسية</span></div></div><div class="stat"><div class="stat-ico" style="background:#e5f8f2">✓</div><div><strong>' + done + '/' + all + '</strong><span>موضوع مكتمل</span></div></div><div class="stat"><div class="stat-ico" style="background:#fff2d9">⚡</div><div><strong>' + percent + '%</strong><span>نسبة الإنجاز</span></div></div></section>' +
+    '<div class="section-head"><div><h2>اختاري وجهتك</h2><p>كل مادة فيها ملخصات واختبارات قصيرة مرتبة حسب خطتك</p></div><div class="controls-row"><div class="filter-tabs" role="tablist" aria-label="ترتيب المواد"><button class="filter-tab ' + (currentFilter === "all" ? "active" : "") + '" onclick="setFilter(\'all\')">الكل</button><button class="filter-tab ' + (currentFilter === "soon" ? "active" : "") + '" onclick="setFilter(\'soon\')">الأقرب اختباراً</button><button class="filter-tab ' + (currentFilter === "todo" ? "active" : "") + '" onclick="setFilter(\'todo\')">الأقل إنجازاً</button></div><input class="search" id="search" placeholder="⌕ ابحثي عن مادة أو درس..." aria-label="ابحثي عن مادة أو درس"></div></div>' +
+    '<div id="topicSearchHits" class="topic-search-hits" style="display:none"></div>' +
+    '<section class="subject-grid" id="subjectGrid">' + renderSubjectCards(order) + '</section>';
+
+  const search = document.getElementById("search");
+  const hitsBox = document.getElementById("topicSearchHits");
+  search.addEventListener("input", () => {
+    const q = search.value.trim().toLowerCase();
+    document.querySelectorAll(".subject-card").forEach(el => {
+      const idx = Number(el.dataset.idx);
+      const matchSub = S[idx].n.toLowerCase().includes(q);
+      el.style.display = (!q || matchSub) ? "" : "none";
+    });
+    if (q.length >= 2) {
+      const hits = [];
+      S.forEach((s, si) => {
+        s.T.forEach((t, ti) => {
+          const hay = (t.t + " " + t.p.join(" ")).replace(/<[^>]+>/g, " ").toLowerCase();
+          if (hay.includes(q)) hits.push({ si, ti, sName: s.n, ic: s.ic, title: t.t });
+        });
+      });
+      if (hits.length) {
+        hitsBox.style.display = "grid";
+        hitsBox.innerHTML = hits.slice(0, 6).map(h =>
+          '<button class="hit-card" onclick="openTopic(' + h.si + ',' + h.ti + ')"><span class="hit-sub">' + h.ic + ' ' + h.sName + '</span><span class="hit-title">' + h.title + '</span></button>'
+        ).join("");
+      } else {
+        hitsBox.style.display = "none";
+        hitsBox.innerHTML = "";
+      }
+    } else {
+      hitsBox.style.display = "none";
+      hitsBox.innerHTML = "";
+    }
+  });
 }
 
 // Translate Arabic quiz text into English while retaining the original Arabic question.
-const quizTranslationCache=new Map();
-async function translateQuizText(value){
- const textValue=String(value||"").trim();
- if(!/[\\u0600-\\u06FF]/.test(textValue)) return textValue;
- const cacheKey="ar2en:"+textValue;
- if(quizTranslationCache.has(cacheKey)) return quizTranslationCache.get(cacheKey);
- const key="studyquest-en:"+textValue;
- try{
-  const saved=localStorage.getItem(key);
-  if(saved){quizTranslationCache.set(cacheKey,saved);return saved;}
-  const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=ar&tl=en&dt=t&q="+encodeURIComponent(textValue);
-  const response=await fetch(url);
-  if(!response.ok) throw new Error("Translation request failed");
-  const data=await response.json();
-  const translated=(data[0]||[]).map(part=>part[0]||"").join("").trim();
-  if(!translated) throw new Error("Empty translation");
-  quizTranslationCache.set(cacheKey,translated);
-  try{localStorage.setItem(key,translated);}catch(_){}
-  return translated;
- }catch(_){return "English translation unavailable";}
+const quizTranslationCache = new Map();
+async function translateQuizText(value) {
+  const textValue = String(value || "").trim();
+  if (!/[\u0600-\u06FF]/.test(textValue)) return textValue;
+  const cacheKey = "ar2en:" + textValue;
+  if (quizTranslationCache.has(cacheKey)) return quizTranslationCache.get(cacheKey);
+  const key = "studyquest-en:" + textValue;
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved) { quizTranslationCache.set(cacheKey, saved); return saved; }
+    const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=ar&tl=en&dt=t&q=" + encodeURIComponent(textValue);
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Translation request failed");
+    const data = await response.json();
+    const translated = (data[0] || []).map(part => part[0] || "").join("").trim();
+    if (!translated) throw new Error("Empty translation");
+    quizTranslationCache.set(cacheKey, translated);
+    try { localStorage.setItem(key, translated); } catch (_) {}
+    return translated;
+  } catch (_) { return "English translation unavailable"; }
 }
-async function translateQuizTextToArabic(value){
- const textValue=String(value||"").trim();
- if(!/[A-Za-z]/.test(textValue)) return textValue;
- const cacheKey="en2ar:"+textValue;
- if(quizTranslationCache.has(cacheKey)) return quizTranslationCache.get(cacheKey);
- const key="studyquest-ar:"+textValue;
- try{
-  const saved=localStorage.getItem(key);
-  if(saved){quizTranslationCache.set(cacheKey,saved);return saved;}
-  const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q="+encodeURIComponent(textValue);
-  const response=await fetch(url);
-  if(!response.ok) throw new Error("Translation request failed");
-  const data=await response.json();
-  const translated=(data[0]||[]).map(part=>part[0]||"").join("").trim();
-  if(!translated) throw new Error("Empty translation");
-  quizTranslationCache.set(cacheKey,translated);
-  try{localStorage.setItem(key,translated);}catch(_){}
-  return translated;
- }catch(_){return "تعذرت ترجمة السؤال إلى العربية";}
+async function translateQuizTextToArabic(value) {
+  const textValue = String(value || "").trim();
+  if (!/[A-Za-z]/.test(textValue)) return textValue;
+  const cacheKey = "en2ar:" + textValue;
+  if (quizTranslationCache.has(cacheKey)) return quizTranslationCache.get(cacheKey);
+  const key = "studyquest-ar:" + textValue;
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved) { quizTranslationCache.set(cacheKey, saved); return saved; }
+    const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=" + encodeURIComponent(textValue);
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Translation request failed");
+    const data = await response.json();
+    const translated = (data[0] || []).map(part => part[0] || "").join("").trim();
+    if (!translated) throw new Error("Empty translation");
+    quizTranslationCache.set(cacheKey, translated);
+    try { localStorage.setItem(key, translated); } catch (_) {}
+    return translated;
+  } catch (_) { return "تعذرت ترجمة السؤال إلى العربية"; }
 }
-async function translateQuizContent(root){
- const jobs=[];
- root.querySelectorAll(".question-title").forEach(el=>{
-  const original=el.textContent.replace(/^\\s*\\d+\\.\\s*/,"").trim();
-  const number=(el.textContent.match(/^\\s*\\d+/)||[""])[0];
-  const isArabic=/[\\u0600-\\u06FF]/.test(original);
-  el.textContent="";
-  const en=document.createElement("span");en.className="question-en";
-  const ar=document.createElement("span");ar.className="question-ar";ar.dir="rtl";
-  en.textContent=isArabic?"جارٍ الترجمة…":number+". "+original;
-  ar.textContent=isArabic?original:"جارٍ الترجمة إلى العربية…";
-  el.append(en,ar);
-  if(isArabic){
-   jobs.push(translateQuizText(original).then(value=>{en.textContent=number+". "+value;}));
-  }else{
-   jobs.push(translateQuizTextToArabic(original).then(value=>{ar.textContent=value;}));
+async function translateQuizContent(root) {
+  const jobs = [];
+  root.querySelectorAll(".question-title").forEach(el => {
+    const original = el.textContent.replace(/^\s*\d+\.\s*/, "").trim();
+    const number = (el.textContent.match(/^\s*\d+/) || [""])[0];
+    const isArabic = /[\u0600-\u06FF]/.test(original);
+    el.textContent = "";
+    const en = document.createElement("span"); en.className = "question-en";
+    const ar = document.createElement("span"); ar.className = "question-ar"; ar.dir = "rtl";
+    en.textContent = isArabic ? "جارٍ الترجمة…" : number + ". " + original;
+    ar.textContent = isArabic ? original : "جارٍ الترجمة إلى العربية…";
+    el.append(en, ar);
+    if (isArabic) {
+      jobs.push(translateQuizText(original).then(value => { en.textContent = number + ". " + value; }));
+    } else {
+      jobs.push(translateQuizTextToArabic(original).then(value => { ar.textContent = value; }));
+    }
+  });
+  root.querySelectorAll(".option").forEach(el => {
+    const original = el.textContent.trim();
+    if (/[\u0600-\u06FF]/.test(original)) {
+      el.textContent = "Translating…";
+      jobs.push(translateQuizText(original).then(value => { el.textContent = value; }));
+    } else {
+      el.textContent = original;
+    }
+  });
+  await Promise.all(jobs);
+}
+function normalizeQuizQuestion(value) {
+  return String(value || "").toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]/g, "");
+}
+function sampleQuizItems(list, count) {
+  const pool = [...list];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
   }
- });
- root.querySelectorAll(".option").forEach(el=>{
-  const original=el.textContent.trim();
-  if(/[\\u0600-\\u06FF]/.test(original)){
-   el.textContent="Translating…";
-   jobs.push(translateQuizText(original).then(value=>{el.textContent=value;}));
-  }else{
-   el.textContent=original;
-  }
- });
- await Promise.all(jobs);
+  return pool.slice(0, count);
 }
-function normalizeQuizQuestion(value){
- return String(value||"").toLowerCase().replace(/[^a-z0-9\\u0600-\\u06FF]/g,"");
-}
-function sampleQuizItems(list,count){
- const pool=[...list];
- for(let i=pool.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [pool[i],pool[j]]=[pool[j],pool[i]];
- }
- return pool.slice(0,count);
-}
-
 
 const COURSE_UNITS={
 la:[["1.1 Introduction to Systems of Linear Equations — مقدمة في أنظمة المعادلات الخطية",[0]],["1.2 Gaussian Elimination and Gauss-Jordan Elimination — حذف غاوس وغاوس-جوردان",[1]],["2.1 Operations with Matrices — عمليات المصفوفات",[2]],["2.2 Properties of Matrix Operations — خصائص عمليات المصفوفات",[3]],["2.3 The Inverse of a Matrix — معكوس المصفوفة",[4]],["3.1 The Determinant of a Matrix — محدد المصفوفة",[5]],["3.2 Determinants and Elementary Operations — المحددات والعمليات الأولية",[6]],["3.3 Properties of Determinants — خصائص المحددات",[7]],["3.4 Applications of Determinants — تطبيقات المحددات",[8]],["4.1 Vectors in Rⁿ — المتجهات في Rⁿ",[9]],["4.4 Spanning Sets and Linear Independence — مجموعات التوليد والاستقلال الخطي",[10]],["5.1 Length and Dot Product in Rⁿ — الطول والضرب النقطي في Rⁿ",[11]],["7.1 Eigenvalues and Eigenvectors — القيم والمتجهات الذاتية",[12]],["7.2 Diagonalization — التقطير",[13]]],
@@ -303,92 +1366,303 @@ os:[["Lecture 1: Introduction to Linux & Open Source — مقدمة إلى Linux
 oop:[["Chapter 1: Introduction to OOP & Java — مقدمة في البرمجة الشيئية وJava",[0]],["Chapter 2: Introduction to Java Applications — مقدمة إلى تطبيقات Java",[1,3]],["Chapter 3: Classes, Objects, Methods & Constructors — الأصناف والكائنات والدوال والبنّاءات",[2]],["Chapter 4: this, Member Access & Composition — this والوصول للأعضاء والتركيب",[4]],["Chapter 5: static Members, Packages, GC & Exceptions — الأعضاء static والحزم وجمع القمامة والاستثناءات",[5,6,7]],["Chapter 6: Inheritance — الوراثة",[8]],["Chapter 7: Polymorphism, Abstract Classes & final — تعدد الأشكال والأصناف المجردة وfinal",[9]]],
 mp:[["Chapter 4: Assembly Language Programming — برمجة لغة التجميع",[0,1]],["Chapter 5: Program Control Instructions — تعليمات التحكم في البرنامج",[2,3]],["Chapter 6: Data Movement & Stack Instructions — تعليمات نقل البيانات والمكدس",[4,5]],["Chapter 7: Arithmetic & Logic Instructions — التعليمات الحسابية والمنطقية",[6,7,8]],["Chapter 8: 8086/8088 Hardware, Pin-outs & Bus Timing — عتاد 8086/8088 والأطراف وتوقيت الناقل",[9]],["Chapter 9: BIOS & DOS Interrupts — مقاطعات BIOS وDOS",[10]]]
 };
-function renderSyllabusTopics(s,i){
- return (COURSE_UNITS[s.id]||[]).map((unit,u)=>{
-  const title=unit[0],indices=unit[1];
-  if(indices.length===1){const j=indices[0];return '<button class="topic-row" onclick="openTopic('+i+','+j+')"><span class="topic-number">'+String(u+1).padStart(2,"0")+'</span><span class="topic-title">'+title+'</span><span class="topic-check">'+(P[s.id+j]?"✓ مكتمل":"")+'</span><span class="topic-arrow">‹</span></button>';}
-  return '<section class="syllabus-unit"><div class="syllabus-unit-title">'+title+'</div>'+indices.map(j=>'<button class="topic-row" onclick="openTopic('+i+','+j+')"><span class="topic-number">'+String(j+1).padStart(2,"0")+'</span><span class="topic-title">'+s.T[j].t+'</span><span class="topic-check">'+(P[s.id+j]?"✓ مكتمل":"")+'</span><span class="topic-arrow">‹</span></button>').join("")+'</section>';
- }).join("");
+
+function renderSyllabusTopics(s, i) {
+  return (COURSE_UNITS[s.id] || []).map((unit, u) => {
+    const title = unit[0], indices = unit[1];
+    if (indices.length === 1) {
+      const j = indices[0];
+      return '<button class="topic-row" onclick="openTopic(' + i + ',' + j + ')"><span class="topic-number">' + String(u + 1).padStart(2, "0") + '</span><span class="topic-title">' + title + '</span><span class="topic-check">' + (P[s.id + j] ? "✓ مكتمل" : "") + '</span><span class="topic-arrow">‹</span></button>';
+    }
+    return '<section class="syllabus-unit"><div class="syllabus-unit-title">' + title + '</div>' + indices.map(j => '<button class="topic-row" onclick="openTopic(' + i + ',' + j + ')"><span class="topic-number">' + String(j + 1).padStart(2, "0") + '</span><span class="topic-title">' + s.T[j].t + '</span><span class="topic-check">' + (P[s.id + j] ? "✓ مكتمل" : "") + '</span><span class="topic-arrow">‹</span></button>').join("") + '</section>';
+  }).join("");
 }
 
-function openSubject(i){
- activeSubject=i;const s=S[i],c=palette[i%palette.length];
- app.innerHTML='<button class="back" onclick="home()">← العودة لكل المواد</button><section class="course-banner" style="--tone:'+c[0]+';background:linear-gradient(110deg,'+c[0]+','+c[1]+')"><div class="big">'+s.ic+'</div><div><h2>'+s.n+'</h2><p>'+s.T.length+' موضوع للمراجعة · '+completed(s)+' موضوع مكتمل</p><p class="scope-note">'+(s.scopeNote||"المحتوى المقرر كاملًا")+'</p></div></section><div class="section-head"><div><h2>خطة المادة</h2><p>افتحي أي موضوع وابدئي المراجعة</p></div><span class="progress-label">'+progress(s)+'% منجز</span></div><section class="topic-list">'+renderSyllabusTopics(s,i)+'</section><button class="primary" style="margin-top:16px;width:100%" onclick="openCourseQuiz('+i+')">اختبار شامل للمادة · FINAL COURSE EXAM</button>';
- window.scrollTo(0,0);
+function openSubject(i) {
+  activeSubject = i;
+  const s = S[i], c = palette[i % palette.length];
+  updateBotContext("المادة الحالية: " + s.n);
+  app.innerHTML = '<button class="back" onclick="home()">← العودة لكل المواد</button><section class="course-banner" style="--tone:' + c[0] + ';background:linear-gradient(110deg,' + c[0] + ',' + c[1] + ')"><div class="big">' + s.ic + '</div><div><h2>' + s.n + '</h2><p>' + s.T.length + ' موضوع للمراجعة · ' + completed(s) + ' موضوع مكتمل</p><p class="scope-note">' + (s.scopeNote || "المحتوى المقرر كاملًا") + '</p></div></section><div class="section-head"><div><h2>خطة المادة</h2><p>افتحي أي موضوع وابدئي المراجعة</p></div><span class="progress-label">' + progress(s) + '% منجز</span></div><section class="topic-list">' + renderSyllabusTopics(s, i) + '</section><button class="primary" style="margin-top:16px;width:100%" onclick="openCourseQuiz(' + i + ')">اختبار شامل للمادة · FINAL COURSE EXAM</button>';
+  window.scrollTo(0, 0);
 }
+
 const COMPILATION_TOPIC_INDEX = {"pr":{"Descriptive statistics":0,"Sampling distributions":9,"Confidence intervals":10,"Hypothesis testing":11,"Normal distribution":8,"Estimation":10,"Probability distributions":4,"Probability rules":2,"Poisson distribution":7,"Conditional probability":2,"Expectation and variance":5,"Binomial distribution":6,"Discrete distributions":4},"la":{"Matrix operations":2,"Determinants":5,"Inverse of a matrix":4,"Linear dependence":10,"Cramer's rule":8,"Linear combinations":10,"Eigenvalues":12,"Eigenvectors":12,"Diagonalization":13,"Gaussian elimination":1,"Systems of linear equations":0,"Matrix properties":3,"Inner products":11,"Linear independence":10},"mp":{"Assembly directives":0,"Stack instructions":5,"Arithmetic instructions":6,"Logical instructions":8,"Shift instructions":8,"Comparison and flags":6,"Data movement":4,"Multiplication":7,"Division":7,"Program control":3,"Interrupts":10,"8086 instructions":4,"Addressing modes":4,"Processor architecture":9,"Segmented addressing":0},"ds":{"Structures":0,"Linked lists":1,"Stack":2,"Queue":2,"Binary trees and BST":3,"Binary trees":3,"Heap":3,"Searching":4,"Sorting":5,"Big-O":6},"os":{"Linux command line":1,"Linux and Unix":0,"Files and directories":2,"Archiving and compression":3,"Archiving":3,"Permissions":4,"File permissions":4,"Redirection and pipes":5,"Bash shell features":6,"Linux commands":1,"grep and find":7},"oop":{"Java classes and objects":1,"Constructors":2,"OOP concepts":0,"Java basics":0,"Inheritance":8,"Polymorphism":9,"Access modifiers":4,"Packages and import":6,"Exception handling":7,"Abstract classes":9,"Composition":4}};
-function compilationItemsForCourse(s){
- const topicMap=COMPILATION_TOPIC_INDEX[s.id]||{};
- const rows=window.STUDY_FINAL_BANK?.[s.id]||[];
- const seen=new Set();
- return rows.map(row=>{
-  const topicIndex=topicMap[row[3]];
-  if(topicIndex===undefined||!s.T[topicIndex]) return null;
-  const key=normalizeQuizQuestion(row[0]);
-  if(seen.has(key)) return null;
-  seen.add(key);
-  return {q:[row[0],row[1]||[],row[2]],lesson:s.T[topicIndex].t,source:"compilation",topicIndex,essay:row[4]==="essay",answer:row[5]||""};
- }).filter(Boolean);
+
+function compilationItemsForCourse(s) {
+  const topicMap = COMPILATION_TOPIC_INDEX[s.id] || {};
+  const rows = window.STUDY_FINAL_BANK?.[s.id] || [];
+  const seen = new Set();
+  return rows.map(row => {
+    const topicIndex = topicMap[row[3]];
+    if (topicIndex === undefined || !s.T[topicIndex]) return null;
+    const key = normalizeQuizQuestion(row[0]);
+    if (seen.has(key)) return null;
+    seen.add(key);
+    return { q: [row[0], row[1] || [], row[2]], lesson: s.T[topicIndex].t, source: "compilation", topicIndex, essay: row[4] === "essay", answer: row[5] || "" };
+  }).filter(Boolean);
 }
-function renderQuizQuestion(item,k){
- const source=item.source==="compilation"?"من التجميعات":"من دروس الموقع";
- const heading='<div class="question-title">'+(k+1)+'. '+item.q[0]+'</div><small class="quiz-origin">'+source+' · '+item.lesson+'</small>';
- if(item.essay){
-  return '<div class="question essay-question" data-question="'+k+'">'+heading+'<span class="essay-label">سؤال مقالي · ESSAY</span><textarea class="essay-answer" rows="4" placeholder="اكتبي خطوات الحل أو التفسير هنا..."></textarea><details class="essay-key"><summary>إظهار إجابة إرشادية</summary><p>'+item.answer+'</p></details></div>';
- }
- return '<div class="question" data-question="'+k+'">'+heading+item.q[1].map((o,m)=>'<button class="option" data-k="'+k+'" data-m="'+m+'">'+o+'</button>').join("")+'</div>';
-}
-function bindQuizOptions(items,resultId,kind){
- const objective=items.filter(item=>!item.essay);
- const answers={};
- document.querySelectorAll(".quiz-card .option").forEach(btn=>btn.addEventListener("click",()=>{
-  const k=Number(btn.dataset.k),m=Number(btn.dataset.m);
-  if(answers[k]!==undefined)return;
-  answers[k]=m;
-  const correct=items[k].q[2];
-  btn.classList.add(m===correct?"correct":"wrong");
-  const row=btn.parentElement;
-  row.querySelectorAll(".option")[correct].classList.add("correct");
-  row.querySelectorAll(".option").forEach(b=>b.disabled=true);
-  if(Object.keys(answers).length===objective.length){
-   const score=objective.filter(item=>answers[items.indexOf(item)]===item.q[2]).length;
-   const result=document.getElementById(resultId);
-   if(result) result.textContent=(kind==="lesson"?"نتيجتك: ":"نتيجة الاختيار من متعدد: ")+score+" من "+objective.length+" — "+Math.round(score/objective.length*100)+"%. "+(items.some(item=>item.essay)?"راجعي إجابات الأسئلة المقالية من الإجابة الإرشادية.":"");
+function renderQuizQuestion(item, k) {
+  const source = item.source === "compilation" ? "من التجميعات" : "من دروس الموقع";
+  const heading = '<div class="question-title">' + (k + 1) + '. ' + item.q[0] + '</div><small class="quiz-origin">' + source + ' · ' + item.lesson + '</small>';
+  if (item.essay) {
+    return '<div class="question essay-question" data-question="' + k + '">' + heading + '<span class="essay-label">سؤال مقالي · ESSAY</span><textarea class="essay-answer" rows="4" placeholder="اكتبي خطوات الحل أو التفسير هنا..."></textarea><details class="essay-key"><summary>إظهار إجابة إرشادية</summary><p>' + item.answer + '</p></details></div>';
   }
- }));
+  return '<div class="question" data-question="' + k + '">' + heading + item.q[1].map((o, m) => '<button class="option" data-k="' + k + '" data-m="' + m + '">' + o + '</button>').join("") + '</div>';
 }
-function openCourseQuiz(i){
- const s=S[i];
- const lessonBank=s.T.flatMap(t=>t.q.map(q=>({q,lesson:t.t,source:"lesson",essay:false})));
- const compilationBank=compilationItemsForCourse(s);
- const count=Math.min(50,lessonBank.length+compilationBank.length);
- const lessonCount=Math.max(0,count-compilationBank.length);
- let items=[...compilationBank,...sampleQuizItems(lessonBank,lessonCount)];
- items=sampleQuizItems(items,items.length);
- const markup=items.map((item,k)=>renderQuizQuestion(item,k)).join("");
- app.innerHTML='<button class="back" onclick="openSubject('+i+')">← '+s.n+'</button><section class="quiz-card view"><div class="quiz-head"><h2 class="lesson-title">الاختبار الشامل <span class="en-sub">FINAL COURSE EXAM</span></h2><span class="quiz-tag">'+count+' سؤالًا</span></div><p class="quiz-intro">يتضمن جميع أسئلة التجميعات المرتبطة بالمقرر، مع أسئلة إضافية من الدروس للوصول إلى نحو 50 سؤالًا. الأسئلة المقالية تُراجع بإجابة إرشادية.</p>'+markup+'<div class="result" id="courseResult"></div><button class="secondary" style="margin-top:12px" onclick="openCourseQuiz('+i+')">إعادة الاختبار ↻</button></section>';
- translateQuizContent(app);
- bindQuizOptions(items,"courseResult","final");
- window.scrollTo(0,0);
+function bindQuizOptions(items, resultId, kind) {
+  const objective = items.filter(item => !item.essay);
+  const answers = {};
+  document.querySelectorAll(".quiz-card .option").forEach(btn => btn.addEventListener("click", () => {
+    const k = Number(btn.dataset.k), m = Number(btn.dataset.m);
+    if (answers[k] !== undefined) return;
+    answers[k] = m;
+    const correct = items[k].q[2];
+    btn.classList.add(m === correct ? "correct" : "wrong");
+    const row = btn.parentElement;
+    row.querySelectorAll(".option")[correct].classList.add("correct");
+    row.querySelectorAll(".option").forEach(b => b.disabled = true);
+    if (Object.keys(answers).length === objective.length) {
+      const score = objective.filter(item => answers[items.indexOf(item)] === item.q[2]).length;
+      const result = document.getElementById(resultId);
+      if (result) result.textContent = (kind === "lesson" ? "نتيجتك: " : "نتيجة الاختيار من متعدد: ") + score + " من " + objective.length + " — " + Math.round(score / objective.length * 100) + "%. " + (items.some(item => item.essay) ? "راجعي إجابات الأسئلة المقالية من الإجابة الإرشادية." : "");
+    }
+  }));
 }
-function openTopic(i,j){
- activeSubject=i;activeTopic=j;const s=S[i],t=s.T[j],c=palette[i%palette.length];
- const localItems=t.q.map(q=>({q,lesson:t.t,source:"lesson",essay:false}));
- const seen=new Set(localItems.map(item=>normalizeQuizQuestion(item.q[0])));
- const added=compilationItemsForCourse(s).filter(item=>item.topicIndex===j&&!seen.has(normalizeQuizQuestion(item.q[0])));
- const quizItems=[...localItems,...added];
- const questions=quizItems.map((item,k)=>renderQuizQuestion(item,k)).join("");
- const video=VIDEO_LINKS[s.id]?.[j];
- const videoHtml=video?[video,...(video.extra||[])].map(v=>'<a class="video-link" href="'+v.url+'" target="_blank" rel="noopener">▶ '+v.title+'</a>').join(''):'';
- const terms=[...new Set(t.p.flatMap(x=>[...(x.match(/\(([A-Za-z][A-Za-z0-9 -]{1,35})\)/g)||[]).map(v=>v.slice(1,-1)),...(x.match(/<code>(.*?)<\/code>/g)||[]).map(v=>v.replace(/<\/?code>/g,''))]).filter(v=>/[A-Za-z]/.test(v)))].slice(0,10);
- app.innerHTML='<button class="back" onclick="openSubject('+i+')">← '+s.n+'</button><div class="lesson-layout view"><div><section class="lesson-card"><div class="eyebrow" style="color:'+c[0]+'">مراجعة مركّزة · '+(j+1)+' / '+s.T.length+'</div><h2 class="lesson-title">'+t.t+'</h2><ul class="lesson-points">'+t.p.map(x=>'<li>'+x+'</li>').join("")+'</ul><div class="resource-panel"><h3>مصطلحات الدرس <span class="en-sub">KEY TERMS</span></h3><div class="term-list">'+(terms.length?terms.map(x=>'<span class="term-chip">'+x+'</span>').join(""):'<span class="term-chip">English terms in lesson notes</span>')+'</div>'+videoHtml+'</div></section><section class="quiz-card"><div class="quiz-head"><h3>اختبري فهمك <span class="en-sub">KNOWLEDGE CHECK</span></h3><span class="quiz-tag">'+quizItems.length+' سؤالًا تدريبيًا</span></div><p class="quiz-intro">يجمع هذا الاختبار أسئلة الدرس وأسئلة التجميعات المطابقة لموضوعه، بما فيها الأسئلة المقالية.</p><div id="questions">'+questions+'</div><div class="result" id="result"></div><div class="lesson-actions"><button class="primary" id="markDone">'+(P[s.id+j]?"إلغاء إكمال الموضوع":"أنهيت المراجعة ✓")+'</button><button class="secondary" onclick="openTopic('+i+','+j+')">إعادة الاختبار ↻</button></div></section></div><aside><section class="side-card"><h3>تقدم المادة</h3><strong>'+completed(s)+' من '+s.T.length+'</strong><div class="mini-track"><i style="width:'+progress(s)+'%"></i></div><p>موضوعات أنهيتِ مراجعتها</p></section><section class="side-card"><h3>تلميحة صغيرة ✨</h3><p>حاولي الإجابة قبل فتح الخيارات، ثم راجعي النقاط التي تحتاج تثبيتًا.</p></section></aside></div>';
- translateQuizContent(app);
- bindQuizOptions(quizItems,"result","lesson");
- document.getElementById("markDone").addEventListener("click",()=>{P[s.id+j]=!P[s.id+j];save();showToast(P[s.id+j]?"تم حفظ إنجازك ✨":"تم تحديث التقدم");openTopic(i,j)});
- window.scrollTo(0,0);
+function openCourseQuiz(i) {
+  const s = S[i];
+  const lessonBank = s.T.flatMap(t => t.q.map(q => ({ q, lesson: t.t, source: "lesson", essay: false })));
+  const compilationBank = compilationItemsForCourse(s);
+  const count = Math.min(50, lessonBank.length + compilationBank.length);
+  const lessonCount = Math.max(0, count - compilationBank.length);
+  let items = [...compilationBank, ...sampleQuizItems(lessonBank, lessonCount)];
+  items = sampleQuizItems(items, items.length);
+  const markup = items.map((item, k) => renderQuizQuestion(item, k)).join("");
+  app.innerHTML = '<button class="back" onclick="openSubject(' + i + ')">← ' + s.n + '</button><section class="quiz-card view"><div class="quiz-head"><h2 class="lesson-title">الاختبار الشامل <span class="en-sub">FINAL COURSE EXAM</span></h2><span class="quiz-tag">' + count + ' سؤالًا</span></div><p class="quiz-intro">يتضمن جميع أسئلة التجميعات المرتبطة بالمقرر، مع أسئلة إضافية من الدروس للوصول إلى نحو 50 سؤالًا. الأسئلة المقالية تُراجع بإجابة إرشادية.</p>' + markup + '<div class="result" id="courseResult"></div><button class="secondary" style="margin-top:12px" onclick="openCourseQuiz(' + i + ')">إعادة الاختبار ↻</button></section>';
+  translateQuizContent(app);
+  bindQuizOptions(items, "courseResult", "final");
+  window.scrollTo(0, 0);
 }
+
+function openTopic(i, j) {
+  activeSubject = i; activeTopic = j;
+  const s = S[i], t = s.T[j], c = palette[i % palette.length];
+  updateBotContext(s.n + " · " + t.t);
+  const localItems = t.q.map(q => ({ q, lesson: t.t, source: "lesson", essay: false }));
+  const seen = new Set(localItems.map(item => normalizeQuizQuestion(item.q[0])));
+  const added = compilationItemsForCourse(s).filter(item => item.topicIndex === j && !seen.has(normalizeQuizQuestion(item.q[0])));
+  const quizItems = [...localItems, ...added];
+  const questions = quizItems.map((item, k) => renderQuizQuestion(item, k)).join("");
+  const video = VIDEO_LINKS[s.id]?.[j];
+  const videoHtml = video ? [video, ...(video.extra || [])].map(v => '<a class="video-link" href="' + v.url + '" target="_blank" rel="noopener">▶ ' + v.title + '</a>').join("") : "";
+  const terms = [...new Set(t.p.flatMap(x => [...(x.match(/\(([A-Za-z][A-Za-z0-9 -]{1,35})\)/g) || []).map(v => v.slice(1, -1)), ...(x.match(/<code>(.*?)<\/code>/g) || []).map(v => v.replace(/<\/?code>/g, ""))]).filter(v => /[A-Za-z]/.test(v)))].slice(0, 10);
+  const prevBtn = j > 0 ? '<button class="secondary" onclick="openTopic(' + i + ',' + (j - 1) + ')">→ الدرس السابق</button>' : '<span></span>';
+  const nextBtn = j < s.T.length - 1 ? '<button class="secondary" onclick="openTopic(' + i + ',' + (j + 1) + ')">الدرس التالي ←</button>' : '<span></span>';
+
+  app.innerHTML = '<button class="back" onclick="openSubject(' + i + ')">← ' + s.n + '</button><div class="lesson-layout view"><div><section class="lesson-card"><div class="eyebrow" style="color:' + c[0] + '">مراجعة مركّزة · ' + (j + 1) + ' / ' + s.T.length + '</div><h2 class="lesson-title">' + t.t + '</h2><ul class="lesson-points">' + t.p.map(x => '<li>' + x + '</li>').join("") + '</ul><div class="resource-panel"><h3>مصطلحات الدرس <span class="en-sub">KEY TERMS</span></h3><div class="term-list">' + (terms.length ? terms.map(x => '<span class="term-chip">' + x + '</span>').join("") : '<span class="term-chip">English terms in lesson notes</span>') + '</div>' + videoHtml + '</div><div class="lesson-nav">' + prevBtn + nextBtn + '</div></section><section class="quiz-card"><div class="quiz-head"><h3>اختبري فهمك <span class="en-sub">KNOWLEDGE CHECK</span></h3><span class="quiz-tag">' + quizItems.length + ' سؤالًا تدريبيًا</span></div><p class="quiz-intro">يجمع هذا الاختبار أسئلة الدرس وأسئلة التجميعات المطابقة لموضوعه، بما فيها الأسئلة المقالية.</p><div id="questions">' + questions + '</div><div class="result" id="result"></div><div class="lesson-actions"><button class="primary" id="markDone">' + (P[s.id + j] ? "إلغاء إكمال الموضوع" : "أنهيت المراجعة ✓") + '</button><button class="secondary" onclick="openTopic(' + i + ',' + j + ')">إعادة الاختبار ↻</button></div></section></div><aside><section class="side-card"><h3>تقدم المادة</h3><strong>' + completed(s) + ' من ' + s.T.length + '</strong><div class="mini-track"><i style="width:' + progress(s) + '%"></i></div><p>موضوعات أنهيتِ مراجعتها</p></section><section class="side-card"><h3>تلميحة صغيرة ✨</h3><p>حاولي الإجابة قبل فتح الخيارات، ثم راجعي النقاط التي تحتاج تثبيتًا.</p></section></aside></div>';
+  translateQuizContent(app);
+  bindQuizOptions(quizItems, "result", "lesson");
+  document.getElementById("markDone").addEventListener("click", () => {
+    P[s.id + j] = !P[s.id + j];
+    save();
+    showToast(P[s.id + j] ? "تم حفظ إنجازك ✨" : "تم تحديث التقدم");
+    openTopic(i, j);
+  });
+  window.scrollTo(0, 0);
+}
+
+/* =====================================================
+   Side Digital Assistant Logic
+   ===================================================== */
+let botInitialized = false;
+let timerSeconds = 25 * 60;
+let timerInterval = null;
+
+function updateBotContext(text) {
+  const el = document.getElementById("botContextLabel");
+  if (el) el.textContent = text;
+}
+
+function dismissBotTip(e) {
+  if (e) e.stopPropagation();
+  const tip = document.getElementById("botTip");
+  if (tip) tip.style.display = "none";
+}
+
+function toggleBotDrawer(force) {
+  const drawer = document.getElementById("botDrawer");
+  const open = typeof force === "boolean" ? force : !drawer.classList.contains("open");
+  drawer.classList.toggle("open", open);
+  dismissBotTip();
+  if (open && !botInitialized) {
+    botInitialized = true;
+    const upcoming = S.map((s, idx) => ({ s, idx, days: daysUntilExam(s) })).filter(x => x.days >= 0).sort((a, b) => a.days - b.days)[0];
+    const intro = "أهلاً جميلة! أنا رفيقكِ في StudyQuest 💜" +
+      (upcoming ? "<br>أقرب اختبار لكِ هو <b>" + upcoming.s.n + "</b> (" + countdownText(upcoming.days) + ")." : "") +
+      "<br>تقدرين تسأليني عن أي مصطلح، تطلبين كويز سريع، أو تشغلين مؤقت التركيز!";
+    appendBotMessage(intro, "bot");
+  }
+  if (open) {
+    setTimeout(() => document.getElementById("botInput")?.focus(), 120);
+  }
+}
+
+function appendBotMessage(html, who) {
+  const box = document.getElementById("botMessages");
+  const div = document.createElement("div");
+  div.className = "bot-msg " + who;
+  div.innerHTML = html;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+  return div;
+}
+
+function formatTimer(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return m + ":" + s;
+}
+
+function toggleStudyTimer() {
+  const btn = document.getElementById("botTimerToggle");
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    btn.textContent = "استكمال";
+    btn.classList.remove("active");
+    return;
+  }
+  btn.textContent = "إيقاف";
+  btn.classList.add("active");
+  timerInterval = setInterval(() => {
+    timerSeconds--;
+    document.getElementById("botTimerReadout").textContent = formatTimer(Math.max(0, timerSeconds));
+    if (timerSeconds <= 0) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      btn.textContent = "ابدئي";
+      btn.classList.remove("active");
+      showToast("انتهت جلسة التركيز! خذي استراحة قصيرة ✨");
+      appendBotMessage("أحسنتِ! خلّصتي 25 دقيقة تركيز 🎉 خذي 5 دقائق راحة ثم كمّلي.", "bot");
+    }
+  }, 1000);
+}
+
+function resetStudyTimer() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  timerSeconds = 25 * 60;
+  document.getElementById("botTimerReadout").textContent = "25:00";
+  const btn = document.getElementById("botTimerToggle");
+  btn.textContent = "ابدئي";
+  btn.classList.remove("active");
+}
+
+function botQuickAction(kind) {
+  if (kind === "exams") {
+    const rows = S.map((s, idx) => ({ s, idx, days: daysUntilExam(s) }))
+      .sort((a, b) => a.days - b.days)
+      .map(x => "• <b>" + x.s.n + "</b>: " + x.s.lbl + " (" + countdownText(x.days) + ")").join("<br>");
+    appendBotMessage("📅 <b>ترتيب الاختبارات القادمة:</b><br>" + rows, "bot");
+  } else if (kind === "progress") {
+    const done = totalDone(), all = totalTopics(), pct = all ? Math.round(done / all * 100) : 0;
+    const lines = S.map(s => "• " + s.ic + " " + s.n + ": <b>" + progress(s) + "%</b> (" + completed(s) + "/" + s.T.length + ")").join("<br>");
+    appendBotMessage("📊 <b>إنجازك الكلي: " + pct + "%</b> (" + done + " من " + all + " موضوع)<br>" + lines, "bot");
+  } else if (kind === "tip") {
+    const tips = [
+      "ركّزي على حل أسئلة التجميعات بعد كل درس مباشرة لأنها تثبّت الصيغة اللي تجي في الاختبار ✨",
+      "في المواد البرمجية (Java وAssembly وLinux)، تخيلي المخرج (Output) قبل ما تشوفين الخيارات!",
+      "ابدئي بالمادة الأقرب اختباراً وخصّصي لها جولتين من مؤقت الـ 25 دقيقة اليوم 💪",
+      "لو مرّ عليك مفهوم مو واضح، اكتبي اسمه هنا وأطلع لكِ درسه مباشرة!"
+    ];
+    appendBotMessage("💡 " + tips[Math.floor(Math.random() * tips.length)], "bot");
+  } else if (kind === "quiz") {
+    launchBotMiniQuiz();
+  }
+}
+
+function launchBotMiniQuiz() {
+  const s = S[activeSubject] || S[0];
+  const pool = s.T.flatMap((t, ti) => t.q.filter(q => Array.isArray(q[1]) && q[1].length >= 2).map(q => ({ q, lesson: t.t, ti })));
+  if (!pool.length) return;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  const msg = appendBotMessage(
+    "⚡ <b>سؤال سريع (" + s.n + "):</b><br>" + pick.q[0] +
+    '<div class="bot-mini-quiz"></div><button type="button" class="bot-link-btn" onclick="openTopic(' + S.indexOf(s) + ',' + pick.ti + ')">فتح درس: ' + pick.lesson + ' ←</button>',
+    "bot"
+  );
+  const wrap = msg.querySelector(".bot-mini-quiz");
+  let answered = false;
+  pick.q[1].forEach((opt, idx) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "bot-mini-quiz-opt";
+    b.textContent = opt;
+    b.onclick = () => {
+      if (answered) return;
+      answered = true;
+      const correct = pick.q[2];
+      b.classList.add(idx === correct ? "ok" : "no");
+      wrap.children[correct].classList.add("ok");
+    };
+    wrap.appendChild(b);
+  });
+}
+
+function searchStudyContent(query) {
+  const q = query.trim().toLowerCase();
+  const matches = [];
+  S.forEach((s, si) => {
+    s.T.forEach((t, ti) => {
+      const plainPoints = t.p.map(p => p.replace(/<[^>]+>/g, " ")).join(" ");
+      const hay = (s.n + " " + t.t + " " + plainPoints).toLowerCase();
+      if (hay.includes(q)) {
+        const snippet = t.p.find(p => p.replace(/<[^>]+>/g, " ").toLowerCase().includes(q)) || t.p[0] || "";
+        matches.push({ si, ti, sName: s.n, ic: s.ic, title: t.t, snippet });
+      }
+    });
+  });
+  return matches;
+}
+
+function handleBotSubmit(e) {
+  e.preventDefault();
+  const input = document.getElementById("botInput");
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = "";
+  appendBotMessage(text.replace(/</g, "&lt;"), "user");
+
+  const lower = text.toLowerCase();
+  if (/(اختبار|موعد|جدول|متى)/.test(lower)) {
+    botQuickAction("exams");
+    return;
+  }
+  if (/(كويز|سؤال|اختبرني)/.test(lower)) {
+    botQuickAction("quiz");
+    return;
+  }
+  if (/(تقدم|نسبة|انجاز|إنجاز)/.test(lower)) {
+    botQuickAction("progress");
+    return;
+  }
+
+  const hits = searchStudyContent(text);
+  if (hits.length) {
+    const top = hits.slice(0, 3);
+    const html = "لقيت لكِ <b>" + hits.length + "</b> نتيجة في ملخصاتك:<br><br>" +
+      top.map(h =>
+        "<b>" + h.ic + " " + h.sName + "</b> — " + h.title + "<br><span style='color:#6b6485'>" + h.snippet + "</span>" +
+        '<button type="button" class="bot-link-btn" onclick="openTopic(' + h.si + ',' + h.ti + ')">انتقال مباشر للدرس ←</button>'
+      ).join("<br>");
+    appendBotMessage(html, "bot");
+  } else {
+    appendBotMessage("ما لقيت تطابق مباشر لـ «" + text.replace(/</g, "&lt;") + "». جربي كلمة أقصر بالإنجليزي أو العربي مثل <code>stack</code> أو <code>بايز</code> أو <code>chmod</code>!", "bot");
+  }
+}
+
 home();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
 </script>
 </body>
 </html>
