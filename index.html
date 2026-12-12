@@ -1496,7 +1496,7 @@ function toggleBotDrawer(force) {
   if (open && !botInitialized) {
     botInitialized = true;
     const upcoming = S.map((s, idx) => ({ s, idx, days: daysUntilExam(s) })).filter(x => x.days >= 0).sort((a, b) => a.days - b.days)[0];
-    const intro = "أهلاً جميلة! أنا رفيقكِ في StudyQuest 💜" +
+    const intro = "أهلاً بكِ! أنا رفيقكِ في StudyQuest 💜" +
       (upcoming ? "<br>أقرب اختبار لكِ هو <b>" + upcoming.s.n + "</b> (" + countdownText(upcoming.days) + ")." : "") +
       "<br>تقدرين تسأليني عن أي مصطلح، تطلبين كويز سريع، أو تشغلين مؤقت التركيز!";
     appendBotMessage(intro, "bot");

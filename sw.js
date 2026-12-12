@@ -1,4 +1,4 @@
-const CACHE_NAME = "studyquest-offline-v38";
+const CACHE_NAME = "studyquest-offline-v39";
 const LOCAL_FILES = ["./", "./index.html", "./manifest.webmanifest", "./assistant-bot.png", "./final-bank-pr.js", "./final-bank-la.js", "./final-bank-mp.js", "./final-bank-ds.js", "./final-bank-os.js", "./final-bank-oop.js"];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
